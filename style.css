@@ -3775,3 +3775,111 @@ body.animation-paused .hero .ambient::after {
 .brand-logo {
   mix-blend-mode: multiply;
 }
+
+/* ------------------------------------------------------------
+   BDT ve ACT bölümü
+   ------------------------------------------------------------ */
+.methods {
+  background: linear-gradient(to bottom, var(--cream), var(--cream));
+  position: relative;
+}
+.methods-intro {
+  max-width: 780px;
+}
+.methods-intro h2 {
+  margin: 18px 0 24px;
+  font-size: clamp(32px, 2.7vw, 60px);
+  line-height: 1.18;
+}
+.methods-intro .body-copy {
+  font-size: clamp(16px, 1vw, 19px);
+  max-width: 66ch;
+}
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 40px);
+  margin-top: clamp(36px, 4vw, 64px);
+}
+.method-card {
+  background: var(--paper);
+  border: 1px solid rgba(38, 72, 60, .12);
+  border-radius: 6px 36px 6px 6px;
+  padding: clamp(26px, 3vw, 48px);
+  box-shadow: 0 24px 60px -44px rgba(32, 62, 52, .4);
+}
+.method-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.6vw, 24px);
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.method-abbr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 5.2vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(19px, 1.5vw, 24px);
+  letter-spacing: .02em;
+}
+.method-card h3 {
+  margin: 0;
+  font-size: clamp(22px, 1.6vw, 30px);
+  line-height: 1.25;
+}
+.method-card .method-source {
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: #6f8476;
+}
+.method-card > p {
+  color: var(--muted);
+  font-size: clamp(15px, .95vw, 17px);
+  line-height: 1.85;
+  margin: 0;
+}
+.method-list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.method-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--green);
+  font-size: clamp(14px, .9vw, 16px);
+  line-height: 1.6;
+}
+.method-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+}
+.methods-note {
+  margin: clamp(28px, 3vw, 44px) 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 1.2vw, 22px);
+  color: #4e685c;
+}
+@media (max-width: 880px) {
+  .methods-grid {
+    grid-template-columns: 1fr;
+  }
+}

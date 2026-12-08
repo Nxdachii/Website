@@ -227,13 +227,14 @@
     );
 
     const selectors =
-      ".portrait, .about-copy > *, .services .section-heading, " +
+      ".portrait, .about-copy > *, .methods-intro, .method-card, " +
+      ".methods-note, .services .section-heading, " +
       ".service, .services-note, .process .section-heading > *, " +
       ".step, .process-bottom, .faq-intro, .faq-list > details, " +
       ".appointment-inner > *, .footer-top > *";
 
     document.querySelectorAll(selectors).forEach((element) => {
-      if (element.matches(".service, .step, details")) {
+      if (element.matches(".service, .step, details, .method-card")) {
         element.dataset.revealDelay = String(
           Math.min(
             [...element.parentElement.children].indexOf(element) * 70,
@@ -448,7 +449,7 @@
 
     document
       .querySelectorAll(
-        "#hakkimda, #calisma-alanlari, #surec, #sorular, #randevu"
+        "#hakkimda, #bdt-act, #calisma-alanlari, #surec, #sorular, #randevu"
       )
       .forEach((section) => observer.observe(section));
 
