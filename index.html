@@ -263,7 +263,7 @@
       rel="stylesheet"
       href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
     />
-    <link rel="stylesheet" href="style.css?v=20261208-seo1" />
+    <link rel="stylesheet" href="style.css?v=20261208-contact1" />
   </head>
   <body>
     <a class="skip" href="#main">İçeriğe geç</a>
@@ -364,7 +364,7 @@
         <nav class="nav" id="navigation" aria-label="Ana menü">
           <a href="#hakkimda">Hakkımda</a
           ><a href="#calisma-alanlari">Çalışma alanları</a
-          ><a href="#surec">Süreç</a><a href="#iletisim">İletişim</a
+          ><a href="#surec">Süreç</a><a href="#sorular">Sorular</a
           ><a class="btn primary" href="#randevu">Randevu talebi</a>
         </nav>
       </div>
@@ -392,7 +392,7 @@
 
         <div class="hero-actions">
           <a class="btn primary" href="#randevu">
-            Görüşme hakkında bilgi alın
+            Bilgi ve randevu talebi
             <svg class="icon" aria-hidden="true">
               <use href="#arrow" />
             </svg>
@@ -454,7 +454,7 @@
         <h2 id="about-title">Merhaba,<br /> ben Emel Gönül.</h2>
 
         <p class="body-copy">
-          İstanbul Üniversitesi’nde ilk adımlarını attığım psikoloji
+          İstanbul Üniversitesi’nde ilk adımlarımı attığım psikoloji
           yolculuğunda, insanın derin ve biricik iç dünyasını anlamaya ve
           ona şefkatle eşlik etmeye devam ediyorum. Çalışmalarımın
           merkezinde, insana ve yaşama geniş bir pencereden bakan
@@ -799,32 +799,50 @@
 
 <section class="appointment" id="randevu" aria-labelledby="appointment-title">
   <div class="container appointment-inner">
-    <div>
-      <p class="eyebrow">Hazır hissettiğinizde</p>
-      <h2 id="appointment-title">Birlikte değerlendirebiliriz.</h2>
-      <p class="body-copy">
-        İhtiyaç duyduğunuz desteğe ve size nasıl eşlik edebileceğime
-        birlikte bakabiliriz. Sürece ilişkin sorularınızı paylaşabilir,
-        ilk adımı kendi ritminizde değerlendirebilirsiniz.
+    <div class="appointment-copy">
+      <p class="eyebrow">
+        <span class="section-index">05</span>Bilgi ve randevu
       </p>
+      <h2 id="appointment-title">Hazır hissettiğinizde,<br /> birlikte değerlendirebiliriz.</h2>
+      <p class="body-copy">
+        Görüşme biçimi, süre, ücret ve uygun saatler hakkında bilgi almak
+        ya da randevu talebinde bulunmak için bana doğrudan mesaj
+        gönderebilirsiniz. Randevu, karşılıklı iletişimle netleştirilir.
+      </p>
+
+      <ol class="appointment-steps">
+        <li><span>01</span>Mesaj gönderin</li>
+        <li><span>02</span>Size uygun gün ve saati birlikte belirleyelim</li>
+        <li><span>03</span>Online görüşme bağlantınız size iletilsin</li>
+      </ol>
     </div>
 
-    <div class="appointment-action">
-      <button class="btn primary" data-booking>
-        İletişime geçin
+    <div class="contact-card">
+      <p class="contact-card-title">Mesajınızda şunları yazmanız yeterli:</p>
+      <ul class="contact-hints">
+        <li>Adınız</li>
+        <li>Görüşme için uygun olduğunuz gün ve saatler</li>
+        <li>İsterseniz, destek almak istediğiniz konuya dair kısa bir not</li>
+      </ul>
+
+      <a class="btn primary contact-main" href="https://ig.me/m/psk.emelgonul"
+        target="_blank" rel="noopener noreferrer">
+        Instagram'dan mesaj gönderin
         <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-      </button>
+      </a>
+      <a class="text-link contact-alt" href="https://www.instagram.com/psk.emelgonul/"
+        target="_blank" rel="noopener noreferrer">
+        Instagram profilini görüntüleyin
+        <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+      </a>
 
-      <small>İstanbul merkezli · Online bireysel görüşmeler</small>
+      <p class="contact-meta">İstanbul merkezli · Online bireysel görüşmeler</p>
 
-      <noscript>
-        <p>
-          <a href="https://www.instagram.com/psk.emelgonul/"
-            target="_blank" rel="noopener noreferrer">
-            Instagram üzerinden iletişim
-          </a>
-        </p>
-      </noscript>
+      <p class="crisis-note" role="note">
+        Bu kanallar acil durumlar için uygun değildir. Kendinizi ya da bir
+        başkasını tehlikede hissediyorsanız lütfen <a href="tel:112">112</a>
+        Acil Çağrı Merkezi'ni arayın.
+      </p>
     </div>
   </div>
 </section>
@@ -866,7 +884,7 @@
         <p>İstanbul merkezli online görüşmeler</p>
         <p>
           <a
-            href="https://www.instagram.com/psk.emelgonul/"
+            href="https://ig.me/m/psk.emelgonul"
             target="_blank"
             rel="noopener noreferrer"
           >Instagram · @psk.emelgonul</a>
@@ -884,7 +902,8 @@
 
     <div class="footer-bottom">
       <span>
-        © <span data-year>2026</span> Emel Gönül. Tüm hakları saklıdır.
+        © <span data-year>2026</span> Emel Gönül. Tüm hakları saklıdır. ·
+        <a href="gizlilik.html">Gizlilik ve KVKK</a>
       </span>
 
       <button
@@ -903,44 +922,12 @@
   </div>
 </footer>
 
-<dialog
-  class="dialog"
-  id="booking-dialog"
-  aria-labelledby="dialog-title"
-  aria-describedby="dialog-description"
->
-  <button class="dialog-close" aria-label="Kapat">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m6 6 12 12M18 6 6 18" />
-    </svg>
-  </button>
+<a class="sticky-cta" href="#randevu" aria-hidden="true" tabindex="-1">
+  Randevu talebi
+  <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+</a>
 
-  <p class="eyebrow">Bilgi ve randevu</p>
-  <h2 id="dialog-title">İlk adımı birlikte değerlendirelim.</h2>
-
-  <p id="dialog-description">
-    Görüşme biçimi, süre, ücret ve uygun saatler hakkında bilgi almak için
-    Instagram profilimi ziyaret edebilirsiniz. Randevu, karşılıklı
-    iletişimle netleştirilir.
-  </p>
-
-  <a
-    class="btn primary"
-    href="https://www.instagram.com/psk.emelgonul/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Instagram profilini aç
-    <svg class="icon" aria-hidden="true">
-      <use href="#arrow" />
-    </svg>
-  </a>
-
-  <button class="btn secondary" data-close-dialog>
-    Sayfaya dön
-  </button>
-</dialog>
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js" defer></script>
-<script src="script.js?v=20261103-cleanurl1" defer></script>
+<script src="script.js?v=20261208-contact1" defer></script>
   </body>
 </html>

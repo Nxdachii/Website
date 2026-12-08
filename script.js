@@ -1,13 +1,10 @@
 /*
  * Emel Gönül — interactions and gentle motion.
- * Existing local Lenis assets remain in use.
- * Add your appointment URL to bookingUrl when ready.
  */
 
 (() => {
   "use strict";
 
-  const SITE_CONFIG = { bookingUrl: "" };
   const root = document.documentElement;
 
   root.classList.add("js-enabled");
@@ -18,7 +15,6 @@
   const header = document.querySelector(".header");
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".nav");
-  const dialog = document.querySelector("#booking-dialog");
   const motionButton = document.querySelector(".motion-toggle");
   const activeAnimations = new Set();
 
@@ -36,7 +32,7 @@
     !reducedMotion.matches && !userReduced;
 
   const scrollLocked = () =>
-    document.body.classList.contains("menu-open") || dialog.open;
+    document.body.classList.contains("menu-open");
 
   function animateElement(element, frames, options) {
     if (!motionAllowed() || !element.animate) return null;
@@ -69,7 +65,7 @@
         wheelMultiplier: 1,
         anchors: false,
         prevent: (element) =>
-          Boolean(element.closest("dialog, .nav.open")),
+          Boolean(element.closest(".nav.open")),
       });
 
       if (scrollLocked()) lenis.stop();
@@ -126,7 +122,7 @@
 
   reducedMotion.addEventListener("change", syncMotion);
 
-  // Navigation and appointment dialog.
+  // Navigation.
 
   function syncScrollLock() {
     if (!lenis) return;
@@ -176,48 +172,6 @@
     .addEventListener("change", (event) => {
       if (event.matches) closeMenu();
     });
-
-  document.querySelectorAll("[data-booking]").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (SITE_CONFIG.bookingUrl) {
-        window.location.assign(SITE_CONFIG.bookingUrl);
-        return;
-      }
-
-      dialog.showModal();
-      dialog.classList.add("is-opening");
-      syncScrollLock();
-    });
-  });
-
-  dialog.addEventListener("animationend", () => {
-    dialog.classList.remove("is-opening");
-  });
-
-  dialog.addEventListener("close", () => {
-    dialog.classList.remove("is-opening");
-    syncScrollLock();
-  });
-
-  document
-    .querySelectorAll("[data-close-dialog], .dialog-close")
-    .forEach((button) => {
-      button.addEventListener("click", () => dialog.close());
-    });
-
-  dialog.addEventListener("click", (event) => {
-    const rect = dialog.getBoundingClientRect();
-
-    if (
-      event.target === dialog &&
-      (event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom)
-    ) {
-      dialog.close();
-    }
-  });
 
   document.querySelector("[data-year]").textContent =
     new Date().getFullYear();
@@ -494,7 +448,7 @@
 
     document
       .querySelectorAll(
-        "#hakkimda, #calisma-alanlari, #surec, #iletisim"
+        "#hakkimda, #calisma-alanlari, #surec, #sorular, #randevu"
       )
       .forEach((section) => observer.observe(section));
 
@@ -513,6 +467,39 @@
     document
       .querySelectorAll(".hero, .about, .services, .appointment")
       .forEach((section) => ambientObserver.observe(section));
+  }
+
+  // Mobil sabit randevu butonu: girişten sonra görünür,
+  // randevu bölümü ve alt bilgi ekrandayken gizlenir.
+  const stickyCta = document.querySelector(".sticky-cta");
+
+  if (stickyCta && "IntersectionObserver" in window) {
+    const blockers = new Set();
+    let pastHero = false;
+
+    const syncSticky = () => {
+      stickyCta.classList.toggle(
+        "is-visible",
+        pastHero && blockers.size === 0
+      );
+    };
+
+    new IntersectionObserver((entries) => {
+      for (const entry of entries) pastHero = !entry.isIntersecting;
+      syncSticky();
+    }).observe(document.querySelector(".hero"));
+
+    const blockerObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) blockers.add(entry.target);
+        else blockers.delete(entry.target);
+      }
+      syncSticky();
+    });
+
+    document
+      .querySelectorAll("#randevu, .footer")
+      .forEach((el) => blockerObserver.observe(el));
   }
 
   const syncVisibility = () => {
