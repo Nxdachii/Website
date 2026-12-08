@@ -114,8 +114,7 @@
   const hero = document.querySelector(".hero");
   if (!sticky) return;
 
-  // Yazı sayfalarında giriş bölümü yok; buton baştan görünür.
-  let pastHero = !hero;
+  let pastHero = false;
   const blockers = new Set();
   const sync = () =>
     sticky.classList.toggle("is-visible", pastHero && blockers.size === 0);
@@ -125,6 +124,14 @@
       pastHero = !entry.isIntersecting;
       sync();
     }).observe(hero);
+  } else {
+    // Yazı sayfaları: biraz okuduktan sonra görünür.
+    const onArticleScroll = () => {
+      pastHero = window.scrollY > 600;
+      sync();
+    };
+    addEventListener("scroll", onArticleScroll, { passive: true });
+    onArticleScroll();
   }
 
   const blockObserver = new IntersectionObserver((entries) => {
@@ -686,4 +693,104 @@
 
   paint();
   sync();
+})();
+
+// Yazı sayfalarındaki etkileşimli bölümler.
+(() => {
+  "use strict";
+
+  // Kendini değerlendirme listesi
+  document.querySelectorAll(".selfcheck").forEach((box) => {
+    const results = (box.dataset.results || "")
+      .split("||")
+      .map((row) => {
+        const [min, msg, cta] = row.split("::");
+        return { min: Number(min), msg, cta: cta === "1" };
+      })
+      .sort((a, b) => a.min - b.min);
+    const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+    const count = box.querySelector("[data-count]");
+    const msg = box.querySelector("[data-msg]");
+    const cta = box.querySelector("[data-cta]");
+
+    const update = () => {
+      const n = inputs.filter((i) => i.checked).length;
+      count.textContent = n;
+      let current = results[0];
+      for (const r of results) if (n >= r.min) current = r;
+      msg.textContent = current.msg;
+      cta.hidden = !current.cta;
+    };
+    inputs.forEach((i) => i.addEventListener("change", update));
+  });
+
+  // Hazırlık listesi
+  document.querySelectorAll(".checklist").forEach((box) => {
+    const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+    const done = box.querySelector("[data-done]");
+    const doneMsg = box.querySelector("[data-done-msg]");
+    const update = () => {
+      const n = inputs.filter((i) => i.checked).length;
+      done.textContent = n;
+      doneMsg.hidden = n !== inputs.length;
+    };
+    inputs.forEach((i) => i.addEventListener("change", update));
+  });
+
+  // Bir dakikalık nefes egzersizi: 4 sn al, 6 sn ver, 6 tur.
+  document.querySelectorAll(".breath").forEach((box) => {
+    const button = box.querySelector("[data-breath-toggle]");
+    const status = box.querySelector("[data-breath-status]");
+    const ROUNDS = 6;
+    let timer = null;
+    let tick = null;
+    let round = 0;
+
+    function countdown(label, seconds) {
+      let left = seconds;
+      status.textContent = `${label} · ${left}`;
+      clearInterval(tick);
+      tick = setInterval(() => {
+        left -= 1;
+        if (left > 0) status.textContent = `${label} · ${left}`;
+      }, 1000);
+    }
+
+    function inhale() {
+      round += 1;
+      box.classList.remove("is-out");
+      box.classList.add("is-in");
+      countdown(`Nefes alın (${round}/${ROUNDS})`, 4);
+      timer = setTimeout(exhale, 4000);
+    }
+
+    function exhale() {
+      box.classList.remove("is-in");
+      box.classList.add("is-out");
+      countdown("Yavaşça verin", 6);
+      timer = setTimeout(() => {
+        if (round < ROUNDS) inhale();
+        else stop("Tamamlandı. Bedeninizde neyin değiştiğini fark edin.");
+      }, 6000);
+    }
+
+    function stop(text) {
+      clearTimeout(timer);
+      clearInterval(tick);
+      timer = null;
+      round = 0;
+      box.classList.remove("is-in", "is-out");
+      status.textContent = text;
+      button.textContent = "Yeniden başlat";
+    }
+
+    button.addEventListener("click", () => {
+      if (timer) {
+        stop("Durduruldu. İstediğiniz zaman yeniden başlayabilirsiniz.");
+      } else {
+        button.textContent = "Durdur";
+        inhale();
+      }
+    });
+  });
 })();
