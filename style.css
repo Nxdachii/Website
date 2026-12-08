@@ -341,64 +341,6 @@ p {
   color: var(--pine);
 }
 
-.hero-dandelion {
-  position: absolute;
-  z-index: 0;
-  width: 58%;
-  left: -34%;
-  top: -4%;
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.seeds {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.seeds img {
-  position: absolute;
-  width: 44px;
-  top: 8%;
-  right: 2%;
-  opacity: 0;
-  animation: drift 22s linear infinite;
-}
-
-.seeds img:nth-child(2) {
-  width: 34px;
-  animation-delay: 7s;
-  animation-duration: 26s;
-}
-
-.seeds img:nth-child(3) {
-  width: 38px;
-  animation-delay: 15s;
-  animation-duration: 24s;
-}
-
-@keyframes drift {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(-8deg);
-  }
-  8% {
-    opacity: 0.85;
-  }
-  50% {
-    transform: translate(-140px, -60px) rotate(10deg);
-  }
-  85% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-300px, -170px) rotate(-6deg);
-  }
-}
-
 .facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -769,12 +711,6 @@ p {
   position: relative;
 }
 
-.contact-dandelion {
-  width: 150px;
-  margin: -12px 0 20px -18px;
-  opacity: 0.85;
-}
-
 .contact-text p {
   margin-top: 18px;
   color: var(--leaf);
@@ -874,6 +810,37 @@ p {
   border-top: 1px solid var(--line);
   font-size: 14px;
   color: var(--leaf);
+}
+
+/* Sol altta rüzgârda sallanan karahindiba (script.js oluşturur) */
+
+#eg-breeze {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#eg-breeze .eg-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  contain: layout style paint;
+}
+
+#eg-breeze .eg-pigment {
+  position: absolute;
+  inset: 0;
+}
+
+#eg-breeze .eg-pigment img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  opacity: 0.72;
 }
 
 /* Mobil sabit randevu butonu */
@@ -1036,12 +1003,6 @@ p {
     bottom: 16px;
   }
 
-  .hero-dandelion {
-    width: 48%;
-    left: -18%;
-    top: -8%;
-  }
-
   .about-side {
     position: static;
     order: 2;
@@ -1132,10 +1093,6 @@ p {
     scroll-behavior: auto;
   }
 
-  .seeds {
-    display: none;
-  }
-
   *,
   *::before,
   *::after {
@@ -1146,7 +1103,7 @@ p {
 @media print {
   .header,
   .sticky-cta,
-  .seeds {
+  #eg-breeze {
     display: none;
   }
 }
