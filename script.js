@@ -13,7 +13,48 @@
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
     document.body.classList.toggle("menu-open", open);
+    if (lenis) open ? lenis.stop() : lenis.start();
   }
+
+  // Yumuşak kaydırma (Lenis). Cihazda "hareketi azalt" açıksa devreye girmez.
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let lenis = null;
+
+  function syncSmoothScroll() {
+    if (lenis) {
+      lenis.destroy();
+      lenis = null;
+    }
+    if (!reduceMotion.matches && typeof window.Lenis === "function") {
+      lenis = new window.Lenis({
+        autoRaf: true,
+        lerp: 0.09,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 1,
+        anchors: false,
+        prevent: (el) => Boolean(el.closest(".nav.is-open")),
+      });
+      if (document.body.classList.contains("menu-open")) lenis.stop();
+    }
+  }
+
+  syncSmoothScroll();
+  reduceMotion.addEventListener("change", syncSmoothScroll);
+
+  // Sayfa içi bağlantılar: üst menünün yüksekliğini hesaba katarak kaydır.
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target || !lenis) return;
+      event.preventDefault();
+      const offset = -(header?.offsetHeight || 0) - 12;
+      lenis.scrollTo(target, { offset, duration: 0.95 });
+      history.replaceState(null, "", link.getAttribute("href"));
+    });
+  });
 
   toggle?.addEventListener("click", () =>
     setMenu(!nav.classList.contains("is-open"))

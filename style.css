@@ -105,6 +105,11 @@ p {
   top: 16px;
 }
 
+/* Lenis yumuşak kaydırmayı yönettiğinde tarayıcınınki kapansın */
+html.lenis {
+  scroll-behavior: auto;
+}
+
 /* Butonlar ve bağlantılar */
 
 .btn {
