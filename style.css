@@ -2827,3 +2827,32 @@ body::before {
     transform: none;
   }
 }
+
+/* İmza (yalnızca gizli kısayolla görünür) */
+.gx-tag {
+  position: fixed;
+  z-index: 100;
+  right: 24px;
+  bottom: 24px;
+  width: 240px;
+  padding: 18px 20px 14px;
+  border-radius: 18px;
+  background: #0f1f1a;
+  color: #f2f5f1;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.gx-tag.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.gx-tag svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
