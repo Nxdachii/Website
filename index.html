@@ -8,7 +8,7 @@
 
     <meta
       name="description"
-      content="Psikolog Emel Gönül ile Bilişsel Davranışçı Terapi (BDT) ve Kabul ve Adanmışlık Terapisi (ACT) odaklı online görüşmeler. Kaygı, sınav kaygısı, ilişkiler ve yaşam değişimleri."
+      content="Psikolog Emel Gönül ile BDT ve ACT odaklı online görüşmeler. Kaygı, sınav kaygısı, ilişkiler ve yaşam değişimlerinde 45 dakikalık bireysel destek."
     />
 
     <meta
@@ -65,13 +65,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preload" as="image" href="assets/emel-gonul.webp" />
+    <link rel="preload" href="/assets/fonts/gelasio.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin />
 
     <script type="application/ld+json">
       {
@@ -119,7 +114,29 @@
             "sameAs": [
               "https://www.instagram.com/psk.emelgonul/"
             ],
-            "description": "Bilişsel Davranışçı Terapi (BDT) ve Kabul ve Adanmışlık Terapisi (ACT) odaklı çalışan, İstanbul merkezli psikolog."
+            "description": "Bilişsel Davranışçı Terapi (BDT) ve Kabul ve Adanmışlık Terapisi (ACT) odaklı çalışan, İstanbul merkezli psikolog.",
+            "subjectOf": [
+              {
+                "@type": "Article",
+                "url": "https://emelgonul.com/sinav-kaygisi/"
+              },
+              {
+                "@type": "Article",
+                "url": "https://emelgonul.com/kaygi-ve-stres/"
+              },
+              {
+                "@type": "Article",
+                "url": "https://emelgonul.com/bilissel-davranisci-terapi/"
+              },
+              {
+                "@type": "Article",
+                "url": "https://emelgonul.com/kabul-ve-adanmislik-terapisi/"
+              },
+              {
+                "@type": "Article",
+                "url": "https://emelgonul.com/online-terapi/"
+              }
+            ]
           },
           {
             "@type": "ProfessionalService",
@@ -252,7 +269,7 @@
                 "name": "Online görüşme nasıl yapılıyor?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Görüşmeler Google Meet ya da Zoom üzerinden yapılıyor ve bağlantı randevudan önce size gönderiliyor. Kamerası ve mikrofonu olan bir cihaz, iyi bir internet bağlantısı ve kimsenin sizi duymayacağı bir oda yeterli. Online görüşmenin sizin için uygun olup olmadığını ilk görüşmede de konuşuruz."
+                  "text": "Görüşmeler Google Meet ya da Zoom üzerinden yapılıyor ve bağlantı randevudan önce size gönderiliyor. Kamerası ve mikrofonu olan bir cihaz, iyi bir internet bağlantısı ve kimsenin sizi duymayacağı bir oda yeterli. Online görüşmenin sizin için uygun olup olmadığını ilk görüşmede de konuşuruz. Hazırlık için online terapi rehberine göz atabilirsiniz."
                 }
               },
               {
@@ -269,6 +286,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Görüşmede konuştuklarımızı günlük hayata taşımak için küçük uygulamalar önerebilirim. Bunları zorunlu ödevler olarak değil, size uygun ölçüde birlikte belirlediğimiz adımlar olarak ele alıyoruz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Çocuğum ya da gencim için iletişime geçebilir miyim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet, mesaj gönderebilirsiniz. Gencinizin yaşını ve ihtiyaçlarını konuşarak sürecin nasıl ilerleyebileceğini birlikte değerlendiririz. Sınav dönemindeki gençler için sınav kaygısı yazısında velilere yönelik notlar da bulabilirsiniz."
                 }
               },
               {
@@ -294,7 +319,7 @@
     </script>
 
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css" />
-    <link rel="stylesheet" href="style.css?v=20261208-v6" />
+    <link rel="stylesheet" href="style.css?v=20261209-seo" />
   </head>
   <body>
     <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -319,8 +344,8 @@
           <a href="#alanlar">Destek alanları</a>
           <a href="#hakkimda">Hakkımda</a>
           <a href="#bdt-act">BDT ve ACT</a>
-          <a href="#surec">Süreç</a>
           <a href="#sorular">Sorular</a>
+          <a href="/yazilar/">Yazılar</a>
           <a class="btn btn-primary btn-small" href="#randevu">Randevu al</a>
         </nav>
       </div>
@@ -353,7 +378,9 @@
           </div>
 
           <figure class="hero-photo">
-            <img class="hero-portrait" src="assets/emel-gonul.webp"
+            <img class="hero-portrait" src="assets/emel-gonul-720.webp"
+              srcset="assets/emel-gonul-480.webp 480w, assets/emel-gonul-720.webp 720w, assets/emel-gonul.webp 1023w"
+              sizes="(max-width: 880px) min(100vw - 40px, 400px), (min-width: 2200px) 580px, (min-width: 1680px) 500px, 440px"
               alt="Psikolog Emel Gönül" width="1023" height="1537"
               fetchpriority="high" />
             <figcaption>
@@ -407,6 +434,7 @@
                 <span>Örneğin:</span> sürekli endişelenmek, uykuya dalmakta
                 zorlanmak, kontrolü kaybetme hissi, küçük işlerin gözde büyümesi.
               </p>
+              <a class="link more-link" href="/kaygi-ve-stres/">Kaygı ve stres hakkında daha fazlası</a>
             </article>
 
             <article class="area">
@@ -420,6 +448,7 @@
                 sonuçlarına göre değişen ruh hâli, sınav anında zihnin
                 boşalması, sürekli ertelemek.
               </p>
+              <a class="link more-link" href="/sinav-kaygisi/">Sınav kaygısıyla baş etme yolları</a>
             </article>
 
             <article class="area">
@@ -479,26 +508,21 @@
             <p>
               Psikoloji yolculuğuma İstanbul Üniversitesi’nde başladım. O günden
               bu yana insanın kendine özgü iç dünyasını anlamaya ve ona şefkatle
-              eşlik etmeye çalışıyorum. Çalışmalarımın merkezinde, insana ve
-              yaşama geniş bir pencereden bakan bağlamsal bir bakış açısı var.
-              Beck Enstitüsü’nde aldığım Bilişsel Davranışçı Terapi eğitimi ve
-              ACT Türkiye’de aldığım Kabul ve Adanmışlık Terapisi eğitimleri bu
-              yolda en çok yararlandığım kaynaklar.
+              eşlik etmeye çalışıyorum. Çalışmalarımın merkezinde insana ve
+              yaşama geniş bir pencereden bakan bağlamsal bir bakış açısı var;
+              Bilişsel Davranışçı Terapi ve Kabul ve Adanmışlık Terapisi bu
+              bakışın en çok yararlandığım araçları.
             </p>
             <p>
-              İki grupla daha yoğun çalışıyorum. İlki, sınavlara hazırlanan
+              Daha çok iki grupla çalışıyorum. İlki, sınavlara hazırlanan
               öğrenciler ve genç yetişkinler. Sınava hazırlık yalnızca ders
-              çalışmaktan ibaret değil; gelecek kaygısı, performans baskısı ve
-              belirsizlikle dolu, yorucu bir dönem. Artan stres, kişinin
-              potansiyelini ortaya koymasını zorlaştırabiliyor. Bu dönemde
-              kaygıyı şefkatle karşılamayı ve süreci daha sürdürülebilir
-              kılmayı birlikte çalışıyoruz.
+              çalışmak değil; gelecek kaygısı, performans baskısı ve belirsizlikle
+              dolu, yorucu bir dönem. Bu dönemde kaygıyı şefkatle karşılamayı ve
+              süreci daha sürdürülebilir kılmayı birlikte çalışıyoruz.
             </p>
             <p>
-              İkincisi, yaşamın getirdiği sorumluluklar ya da beklenmedik dönüm
-              noktaları karşısında dengesini yeniden bulmak isteyen yetişkinler.
-              Zorlandığınız dönemi, sizin için anlamlı olanı ve o yönde
-              atabileceğiniz adımları birlikte ele alıyoruz. Görüşmeleri
+              İkincisi, yaşamın sorumlulukları ya da beklenmedik dönüm noktaları
+              karşısında dengesini yeniden bulmak isteyen yetişkinler. Görüşmeleri
               ihtiyaçlarınıza göre şekillendiriyor, sizin hızınızda ilerliyoruz.
             </p>
           </div>
@@ -533,6 +557,7 @@
                 <li>Kaçınma ve erteleme döngülerini ele almak</li>
                 <li>Günlük hayatta deneyebileceğiniz küçük adımlar belirlemek</li>
               </ul>
+              <a class="link more-link" href="/bilissel-davranisci-terapi/">BDT nedir, nasıl uygulanır?</a>
             </article>
 
             <article class="method">
@@ -550,6 +575,7 @@
                 <li>Zor duygularla daha esnek bir ilişki kurmak</li>
                 <li>Değerleriniz doğrultusunda adım atmak</li>
               </ul>
+              <a class="link more-link" href="/kabul-ve-adanmislik-terapisi/">ACT nedir, psikolojik esneklik ne demek?</a>
             </article>
           </div>
 
@@ -667,6 +693,7 @@
                 mikrofonu olan bir cihaz, iyi bir internet bağlantısı ve
                 kimsenin sizi duymayacağı bir oda yeterli. Online görüşmenin
                 sizin için uygun olup olmadığını ilk görüşmede de konuşuruz.
+                Hazırlık için <a class="link" href="/online-terapi/">online terapi rehberine</a> göz atabilirsiniz.
               </p>
             </details>
             <details>
@@ -686,6 +713,15 @@
                 uygulamalar önerebilirim. Bunları zorunlu ödevler olarak değil,
                 size uygun ölçüde birlikte belirlediğimiz adımlar olarak ele
                 alıyoruz.
+              </p>
+            </details>
+            <details>
+              <summary>Çocuğum ya da gencim için iletişime geçebilir miyim?</summary>
+              <p>
+                Evet, mesaj gönderebilirsiniz. Gencinizin yaşını ve ihtiyaçlarını
+                konuşarak sürecin nasıl ilerleyebileceğini birlikte değerlendiririz.
+                Sınav dönemindeki gençler için <a class="link" href="/sinav-kaygisi/">sınav
+                kaygısı yazısında</a> velilere yönelik notlar da bulabilirsiniz.
               </p>
             </details>
             <details>
@@ -767,6 +803,7 @@
           <a href="#surec">Süreç</a>
           <a href="#sorular">Sık sorulan sorular</a>
           <a href="#randevu">Randevu</a>
+          <a href="/yazilar/">Yazılar</a>
         </nav>
 
         <div class="footer-contact">
@@ -776,6 +813,14 @@
             rel="noopener noreferrer">@psk.emelgonul</a>
           <a href="gizlilik.html">Gizlilik ve KVKK</a>
         </div>
+
+        <nav class="footer-nav" aria-label="Yazılar">
+          <a href="/sinav-kaygisi/">Sınav kaygısı</a>
+          <a href="/kaygi-ve-stres/">Kaygı ve stres</a>
+          <a href="/bilissel-davranisci-terapi/">BDT nedir?</a>
+          <a href="/kabul-ve-adanmislik-terapisi/">ACT nedir?</a>
+          <a href="/online-terapi/">Online terapi</a>
+        </nav>
       </div>
       <div class="wrap footer-bottom">
         <p>© <span data-year>2026</span> Emel Gönül</p>
@@ -786,6 +831,6 @@
     <a class="sticky-cta" href="#randevu" tabindex="-1" aria-hidden="true">Randevu al</a>
 
     <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js" defer></script>
-    <script src="script.js?v=20261208-v6" defer></script>
+    <script src="script.js?v=20261209-seo" defer></script>
   </body>
 </html>

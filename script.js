@@ -112,17 +112,20 @@
   // randevu bölümü ve alt bilgi ekrandayken gizlenir.
   const sticky = document.querySelector(".sticky-cta");
   const hero = document.querySelector(".hero");
-  if (!sticky || !hero) return;
+  if (!sticky) return;
 
-  let pastHero = false;
+  // Yazı sayfalarında giriş bölümü yok; buton baştan görünür.
+  let pastHero = !hero;
   const blockers = new Set();
   const sync = () =>
     sticky.classList.toggle("is-visible", pastHero && blockers.size === 0);
 
-  new IntersectionObserver(([entry]) => {
-    pastHero = !entry.isIntersecting;
-    sync();
-  }).observe(hero);
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      pastHero = !entry.isIntersecting;
+      sync();
+    }).observe(hero);
+  }
 
   const blockObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -132,7 +135,7 @@
     sync();
   });
   document
-    .querySelectorAll("#randevu, .footer")
+    .querySelectorAll("#randevu, .footer, .article-cta")
     .forEach((el) => blockObserver.observe(el));
 })();
 
@@ -157,7 +160,7 @@
   ];
 
   const sources = files.map(name =>
-    new URL(`assets/${name}.webp`, document.baseURI).href
+    new URL(`/assets/${name}.webp`, location.origin).href
   );
 
   try {

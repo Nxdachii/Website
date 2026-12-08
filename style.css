@@ -1,6 +1,31 @@
 /* Psikolog Emel Gönül — emelgonul.com
    Renkler karahindibadan: tohum beyazı, çayır, çam yeşili, çiçek sarısı. */
 
+/* Yazı tipleri siteyle birlikte sunulur (SIL Open Font License, assets/fonts) */
+@font-face {
+  font-family: "Gelasio";
+  src: url("assets/fonts/gelasio.woff") format("woff");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gelasio";
+  src: url("assets/fonts/gelasio-italic.woff") format("woff");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("assets/fonts/source-sans-3.woff") format("woff");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --seed: #fafbf8;      /* zemin */
   --meadow: #e8efe9;    /* yumuşak bölüm zemini */
@@ -773,7 +798,7 @@ html.lenis {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
   gap: 40px;
 }
 
@@ -1429,5 +1454,249 @@ body {
   .crisis,
   .footer-bottom {
     font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------------
+   Yazı sayfaları
+   ------------------------------------------------------------ */
+
+.article {
+  padding-block: clamp(28px, 4vw, 48px) var(--section);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--leaf);
+}
+
+.crumbs a {
+  color: var(--leaf);
+  text-underline-offset: 3px;
+}
+
+.article-head {
+  max-width: 760px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.article-head h1 {
+  font-size: clamp(34px, 3.8vw, 54px);
+}
+
+.article-lead {
+  margin-top: 22px;
+  font-size: clamp(19px, 1.4vw, 22px);
+  line-height: 1.6;
+  color: var(--leaf);
+}
+
+.article-meta {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--leaf);
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 700px) minmax(0, 340px);
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+
+.article-body h2 {
+  font-size: clamp(26px, 2.2vw, 32px);
+  margin: 48px 0 16px;
+}
+
+.article-body > h2:first-child {
+  margin-top: 0;
+}
+
+.article-body p {
+  margin-bottom: 16px;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+.article-body li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.article-body li::marker {
+  color: var(--leaf);
+}
+
+.article-body strong {
+  font-weight: 600;
+}
+
+.article-body a {
+  color: var(--pine);
+  text-underline-offset: 3px;
+}
+
+.article-faq {
+  margin-top: 48px;
+}
+
+.article-faq h2 {
+  margin-bottom: 8px;
+}
+
+.article-note {
+  margin-top: 40px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(225, 235, 228, 0.7);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--leaf);
+}
+
+.article-cta {
+  position: sticky;
+  top: 112px;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--seed);
+  box-shadow: 0 20px 50px -30px rgba(30, 59, 51, 0.35);
+}
+
+.article-cta-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.article-cta p:not(.article-cta-title):not(.article-cta-note) {
+  margin: 12px 0 22px;
+  font-size: 16px;
+  color: var(--leaf);
+}
+
+.article-cta-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--leaf);
+}
+
+.related {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.related h2 {
+  font-size: clamp(24px, 2vw, 30px);
+}
+
+.related ul,
+.posts {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.related a {
+  display: block;
+  height: 100%;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: rgba(225, 235, 228, 0.6);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.35;
+  transition: background-color 0.2s;
+}
+
+.related a:hover {
+  background: rgba(214, 228, 218, 0.9);
+}
+
+.posts {
+  margin-top: clamp(40px, 5vw, 64px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--seed);
+  box-shadow: 0 20px 50px -34px rgba(30, 59, 51, 0.35);
+  text-decoration: none;
+  transition: box-shadow 0.2s;
+}
+
+.post:hover {
+  box-shadow: 0 24px 56px -28px rgba(30, 59, 51, 0.45);
+}
+
+.post h2 {
+  font-size: clamp(22px, 1.8vw, 28px);
+}
+
+.post p {
+  margin-top: 12px;
+  color: var(--leaf);
+  font-size: 17px;
+}
+
+.post-more {
+  margin-top: auto;
+  padding-top: 18px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(30, 59, 51, 0.35);
+}
+
+/* Ana sayfadan yazılara bağlantılar */
+.more-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-cta {
+    position: static;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 880px) {
+  .related ul,
+  .posts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1680px) {
+  .article-grid {
+    grid-template-columns: minmax(0, 780px) minmax(0, 380px);
   }
 }
