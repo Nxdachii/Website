@@ -2834,7 +2834,7 @@ body::before {
   z-index: 100;
   right: 24px;
   bottom: 24px;
-  width: 220px;
+  width: 280px;
   /* Kutu yok: yalnızca logo. Hafif açık hale, fotoğraf üzerinde de okunsun diye. */
   filter: drop-shadow(0 0 6px rgba(250, 251, 248, 0.9));
   opacity: 0;

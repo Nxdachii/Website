@@ -819,9 +819,9 @@
     const tag = document.createElement("div");
     tag.className = "gx-tag";
     tag.setAttribute("role", "img");
-    tag.setAttribute("aria-label", "ERIW");
+    tag.setAttribute("aria-label", "GxNull");
     tag.innerHTML =
-      '<img src="/assets/eriw.webp" alt="" width="640" height="520" decoding="async" />';
+      '<img src="/assets/gxnull.webp" alt="" width="900" height="308" decoding="async" />';
     document.body.append(tag);
     requestAnimationFrame(() => tag.classList.add("is-on"));
     shown = tag;
@@ -842,7 +842,7 @@
     // İlk tıklamada görseli önceden yükle, beşincide hazır olsun
     if (clicks.length === 1 && !preloaded) {
       preloaded = new Image();
-      preloaded.src = "/assets/eriw.webp";
+      preloaded.src = "/assets/gxnull.webp";
     }
     if (clicks.length >= 5) {
       clicks = [];
