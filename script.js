@@ -151,7 +151,7 @@
     sync();
   });
   document
-    .querySelectorAll("#randevu, .footer, .article-cta")
+    .querySelectorAll("#randevu, #mola, .footer, .article-cta")
     .forEach((el) => blockObserver.observe(el));
 })();
 
