@@ -1146,24 +1146,42 @@ html.lenis {
    sağ üstte soluk bir sabah güneşi. Yalnızca görsel; içerik değişmez.
    ------------------------------------------------------------ */
 
+/* Işık: sabah güneşi girişte, çayır ışıması karahindibanın arkasında.
+   Tam ekran sabit katmanlar 4K ekranlarda kaydırmayı yavaşlattığı için
+   ışımalar küçük ve yerel tutulur. */
+body {
+  background: var(--seed);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  right: -10%;
+  width: 60vmax;
+  height: 50vmax;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(238, 200, 90, 0.16), rgba(238, 200, 90, 0));
+}
+
+/* Karahindibanın arkasındaki küçük, sabit ışıma */
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  left: 0;
+  bottom: 0;
   z-index: -1;
+  width: min(48vmax, 760px);
+  height: min(48vmax, 760px);
   pointer-events: none;
-  /* Ayrı katmanda kalsın; kaydırırken yeniden boyanmasın */
+  background: radial-gradient(100% 100% at 0% 100%, rgba(203, 221, 207, 0.85), rgba(203, 221, 207, 0) 100%);
   transform: translateZ(0);
-  will-change: transform;
-  background:
-    radial-gradient(42vmax 36vmax at 0% 100%, rgba(203, 221, 207, 0.75), transparent 70%),
-    radial-gradient(38vmax 30vmax at 100% 0%, rgba(238, 200, 90, 0.13), transparent 70%),
-    radial-gradient(30vmax 30vmax at 100% 70%, rgba(214, 229, 226, 0.55), transparent 70%),
-    var(--seed);
-}
-
-body {
-  background: transparent;
 }
 
 .header {
@@ -2476,5 +2494,78 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .breath-circle {
     transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   Ekran boyutu ince ayarları
+   ------------------------------------------------------------ */
+
+/* Küçük telefonlar: başlık daha az satıra bölünsün */
+@media (max-width: 420px) {
+  h1,
+  .article-head h1 {
+    font-size: 31px;
+    text-wrap: pretty;
+  }
+
+  .hero-lead,
+  .article-lead {
+    font-size: 17.5px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+}
+
+/* Ölçeklemesiz 4K ve daha büyük ekranlar: sayfanın tamamı orantılı büyür */
+@media (min-width: 2800px) {
+  html {
+    zoom: 1.33;
+  }
+}
+
+@media (min-width: 3600px) {
+  html {
+    zoom: 1.6;
+  }
+}
+
+/* Geniş ekranlarda bölümlerin kenarlarında yumuşak, yerel ışımalar.
+   Bölümle birlikte kayar; sabit tam ekran katman kullanılmaz. */
+@media (min-width: 1400px) {
+  .areas,
+  .methods,
+  .faq {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .areas::before,
+  .methods::before,
+  .faq::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 10%;
+    width: 42vw;
+    height: 80%;
+    pointer-events: none;
+  }
+
+  .areas::before {
+    right: -14vw;
+    background: radial-gradient(closest-side, rgba(214, 229, 226, 0.75), rgba(214, 229, 226, 0));
+  }
+
+  .methods::before {
+    left: -16vw;
+    background: radial-gradient(closest-side, rgba(203, 221, 207, 0.7), rgba(203, 221, 207, 0));
+  }
+
+  .faq::before {
+    right: -14vw;
+    background: radial-gradient(closest-side, rgba(238, 200, 90, 0.12), rgba(238, 200, 90, 0));
   }
 }
