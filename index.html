@@ -18,7 +18,7 @@
 
     <meta name="author" content="Emel Gönül" />
     <link rel="canonical" href="https://emelgonul.com/" />
-    <meta name="theme-color" content="#26483c" />
+    <meta name="theme-color" content="#1e3b33" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -67,11 +67,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600&family=Fraunces:ital,wght@0,400;0,450;0,500;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="assets/emel-gonul.webp" />
 
     <script type="application/ld+json">
       {
@@ -128,7 +128,7 @@
             "url": "https://emelgonul.com/",
             "image": "https://emelgonul.com/assets/og-image.jpg",
             "logo": "https://emelgonul.com/assets/icon-512.png",
-            "description": "İstanbul merkezli, Bilişsel Davranışçı Terapi (BDT) ve Kabul ve Adanmışlık Terapisi (ACT) odaklı online bireysel görüşmeler: kaygı ve stres, sınav ve performans kaygısı, kendilik ve ilişkiler, genç yetişkinlik ve yaşam değişimleri.",
+            "description": "İstanbul merkezli, Bilişsel Davranışçı Terapi (BDT) ve Kabul ve Adanmışlık Terapisi (ACT) temelli online bireysel görüşmeler (45 dakika, Google Meet veya Zoom): kaygı ve stres, sınav ve performans kaygısı, kendilik ve ilişkiler, genç yetişkinlik ve yaşam değişimleri.",
             "founder": {
               "@id": "https://emelgonul.com/#emel-gonul"
             },
@@ -225,10 +225,34 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Nereden başlayacağımı bilmiyorsam?",
+                "name": "Nereden başlayacağımı bilmiyorum, yine de yazabilir miyim?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yaşadıklarınıza bir isim koymanız ya da önceden hazırlık yapmanız gerekmez. Sizi destek aramaya yöneltenlerden başlayabilir, deneyimlerinizi birlikte anlamlandırabiliriz."
+                  "text": "Evet. Yaşadığınıza bir isim koymanız ya da önceden hazırlık yapmanız gerekmiyor. İlk görüşmede sizi destek aramaya yönelten şeyden başlarız."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Bir seans ne kadar sürüyor, ne sıklıkla görüşüyoruz?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Seanslar 45 dakika sürüyor. Görüşme sıklığını ihtiyaçlarınıza göre birlikte belirliyoruz; sürecin uzunluğu kişiden kişiye değişebilir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Seans ücreti ne kadar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Güncel ücret bilgisini, Instagram’dan yazdığınızda uygun saatlerle birlikte paylaşıyorum."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Online görüşme nasıl yapılıyor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Görüşmeler Google Meet ya da Zoom üzerinden yapılıyor ve bağlantı randevudan önce size gönderiliyor. Kamerası ve mikrofonu olan bir cihaz, iyi bir internet bağlantısı ve kimsenin sizi duymayacağı bir oda yeterli. Online görüşmenin sizin için uygun olup olmadığını ilk görüşmede de konuşuruz."
                 }
               },
               {
@@ -236,15 +260,7 @@
                 "name": "BDT ile ACT arasındaki fark nedir?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "BDT, zorlandığınız durumlardaki düşünce ve davranış örüntülerini incelemeye ve bunları değiştirmeye yönelik beceriler geliştirmeye odaklanır. ACT ise düşünce ve duygularla kurduğunuz ilişkiyi esnetmeye ve sizin için değerli olan yönde adım atmaya odaklanır. İki yaklaşım birbirini tamamlayabilir; hangisinin ağırlık kazanacağını ihtiyaçlarınıza göre birlikte belirleriz."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "BDT ve ACT online görüşmelerde de uygulanabilir mi?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Evet. Her iki yaklaşım da yapılandırılmış ve iş birliğine dayalı olduğu için online görüşmelerde de uygulanabilir. Online görüşmenin sizin için uygun olup olmadığını ilk görüşmede ayrıca değerlendiririz."
+                  "text": "BDT, sizi zorlayan düşünce ve davranış örüntülerini inceleyip değiştirmeye odaklanır. ACT ise düşünce ve duygularla kurduğunuz ilişkiyi esnetmeye ve sizin için değerli olan yönde adım atmaya odaklanır. İki yaklaşım birbirini tamamlayabilir; hangisinin ağırlık kazanacağını ihtiyaçlarınıza göre belirleriz."
                 }
               },
               {
@@ -252,47 +268,23 @@
                 "name": "Görüşmeler arasında yapmam gereken çalışmalar olur mu?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "BDT ve ACT'de, görüşmelerde konuştuklarımızı günlük yaşama taşımak için küçük uygulamalar önerilebilir. Bunları zorunlu ödevler olarak değil, size uygun ölçüde ve birlikte belirlediğimiz adımlar olarak ele alırız."
+                  "text": "Görüşmede konuştuklarımızı günlük hayata taşımak için küçük uygulamalar önerebilirim. Bunları zorunlu ödevler olarak değil, size uygun ölçüde birlikte belirlediğimiz adımlar olarak ele alıyoruz."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Online görüşme için nasıl bir ortam hazırlayabilirim?",
+                "name": "Paylaştıklarım gizli kalıyor mu?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "İnternet bağlantısı, kamera ve mikrofonu olan bir cihaz ile kendinizi rahatça ifade edebileceğiniz, mahremiyetinizi koruyabileceğiniz bir ortam hazırlamanız yardımcı olur. Bağlantı bilgileri görüşme öncesinde paylaşılır. Online görüşmenin ihtiyaçlarınıza uygunluğunu ayrıca değerlendiririz."
+                  "text": "Gizliliğin kapsamını ve sınırlarını ilk görüşmede açıkça konuşuyoruz. Online görüşmelerde dikkat etmemiz gerekenleri de o zaman birlikte ele alıyoruz."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Görüşmelerin süresi, sıklığı ve ücretini nasıl öğrenebilirim?",
+                "name": "İlk görüşmede her şeyi anlatmam gerekir mi?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Süre ve ücret bilgisi için görüşme öncesinde iletişime geçebilirsiniz. Görüşme sıklığını ihtiyaçlarınız doğrultusunda birlikte değerlendiririz. Sürecin uzunluğu kişiye ve ihtiyaçlarına göre değişebilir."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Paylaştıklarımın gizliliği nasıl ele alınır?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Gizliliğin kapsamını, sınırlarını ve online görüşmelerde dikkat edeceğimiz noktaları ilk görüşmede birlikte ele alırız. Bu konudaki sorularınızı başlangıçta paylaşabilirsiniz."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Görüşmelerin odağını nasıl belirleriz?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yaşadıklarınızın, ihtiyaçlarınızın ve sizin için önemli olanların üzerinde birlikte dururuz. Sürecin odağını karşılıklı değerlendirmelerimizle belirler; zaman içinde değişen ihtiyaçlarınıza da yer açarız."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "İlk görüşmede her şeyi paylaşmam gerekir mi?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Bütün yaşam öykünüzü tek seferde aktarmanız gerekmez. Hazır olduğunuz yerden başlayabilir, henüz paylaşmak istemediğiniz konular için zamana ihtiyaç duyduğunuzu belirtebilirsiniz."
+                  "text": "Hayır. Hazır olduğunuz yerden başlarsınız; henüz konuşmak istemediğiniz konular için zamana ihtiyacınız olduğunu söylemeniz yeterli."
                 }
               }
             ]
@@ -301,786 +293,506 @@
       }
     </script>
 
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
-    />
-    <link rel="stylesheet" href="style.css?v=20261208-bdtact1" />
+    <link rel="stylesheet" href="style.css?v=20261208-v2" />
   </head>
   <body>
-    <a class="skip" href="#main">İçeriğe geç</a>
-    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <symbol id="arrow" viewBox="0 0 24 24">
-          <path d="M4 12h15m-6-6 6 6-6 6" />
-        </symbol>
-        <symbol id="flower" viewBox="0 0 100 100">
-          <g fill="none" stroke="currentColor" stroke-width=".65">
-            <path
-              d="M50 50V9M50 50 34 12M50 50 20 21M50 50 11 37M50 50H8M50 50 11 66M50 50 21 79M50 50 34 87M50 50V91M50 50 66 87M50 50 79 79M50 50 88 66M50 50H92M50 50 88 34M50 50 79 20M50 50 66 12"
-            />
-            <path
-              d="m44 11 6-2 6 2M29 17l5-5 6-1M17 27l3-6 6-3M10 43l1-6 4-5M10 56l-2-6 2-6M15 72l-4-6-1-6M27 82l-6-3-3-6M40 89l-6-2-5-5M56 89l-6 2-6-2M71 82l-5 5-6 2M83 73l-4 6-6 3M90 60l-2 6-4 5M90 44l2 6-2 6M83 29l5 5 2 6M73 17l6 3 3 6M60 11l6 1 5 5"
-            />
-            <circle cx="50" cy="50" r="2" />
-          </g>
-        </symbol>
-        <symbol id="seed" viewBox="0 0 40 60">
-          <g fill="none" stroke="currentColor" stroke-width=".8">
-            <path
-              d="m14 53 8-32M22 21 9 9M22 21 17 5M22 21 26 4M22 21 35 10M22 21 38 18M22 21 5 18M7 11l2-2 4-1M13 6l4-1 3 1M22 5l4-1 3 2M31 9l4 1 2 3M35 15l3 3-1 3M7 15l-2 3 1 3"
-            />
-            <ellipse
-              cx="14"
-              cy="53"
-              rx="1.1"
-              ry="4"
-              transform="rotate(12 14 53)"
-            />
-          </g>
-        </symbol>
-        <symbol id="brand-flower" viewBox="0 0 40 52">
-          <g fill="none" stroke="currentColor" stroke-width=".8">
-            <path
-              d="M20 50c-2-10 4-21 0-30M20 20V3M20 20 8 8M20 20 3 20M20 20 8 32M20 20v17M20 20l12 12M20 20h17M20 20 32 8M16 4l4-1 4 1M6 12l2-4 4-2M4 24l-1-4 1-4M12 34l-4-2-2-4M24 36l-4 1-4-1M34 28l-2 4-4 2M36 16l1 4-1 4M28 6l4 2 2 4"
-            />
-            <circle cx="20" cy="20" r="2" />
-          </g>
-        </symbol>
-        <symbol id="leaf" viewBox="0 0 24 24">
-          <path d="M19 4C8 3 3 7 5 14c2 6 11 6 14-10ZM5 20 15 9" />
-        </symbol>
-        <symbol id="heart" viewBox="0 0 24 24">
-          <path
-            d="M20 5c-3-3-6-1-8 1C10 4 7 2 4 5c-4 4 1 9 8 14 7-5 12-10 8-14Z"
-          />
-        </symbol>
-        <symbol id="sun" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
-          />
-        </symbol>
-        <symbol id="path" viewBox="0 0 24 24">
-          <path d="M5 20v-5a4 4 0 0 1 4-4h6a4 4 0 0 0 4-4V3m-3 3 3-3 3 3" />
-          <circle cx="5" cy="20" r="2" />
-        </symbol>
-        <symbol id="screen" viewBox="0 0 24 24">
-          <rect x="3" y="4" width="18" height="13" rx="2" />
-          <path d="M8 21h8m-4-4v4" />
-        </symbol>
-        <symbol id="pin" viewBox="0 0 24 24">
-          <path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 1 1 14 0Z" />
-          <circle cx="12" cy="9" r="2.4" />
-        </symbol>
-        <symbol id="chat" viewBox="0 0 24 24">
-          <path
-            d="M21 11a9 9 0 0 1-9 9c-2 0-3-.5-4-1L3 21l2-5a9 9 0 1 1 16-5Z"
-          />
-          <path d="M8 10h8m-8 4h5" />
-        </symbol>
-      </defs>
-    </svg>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+
     <header class="header">
-      <div class="container header-inner">
-                <a class="brand" href="#home" aria-label="Psikolog Emel Gönül, ana sayfa">
-          <img class="brand-logo"
-            src="assets/emel-gonul-logo.webp"
-            width="620" height="398"
-            alt="" aria-hidden="true" decoding="async" />
-          <span>
+      <div class="wrap header-inner">
+        <a class="brand" href="#ust" aria-label="Psikolog Emel Gönül, sayfanın başı">
+          <img class="brand-logo" src="assets/emel-gonul-logo.webp"
+            width="620" height="398" alt="" />
+          <span class="brand-text">
             <span class="brand-name">Emel Gönül</span>
-            <span class="brand-sub">PSİKOLOG · ONLINE DANIŞMANLIK</span>
+            <span class="brand-sub">Psikolog</span>
           </span>
         </a>
-        <button
-          class="menu-toggle"
-          aria-label="Menüyü aç"
-          aria-expanded="false"
-          aria-controls="navigation"
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
+
+        <button class="menu-toggle" type="button" aria-expanded="false"
+          aria-controls="menu" aria-label="Menüyü aç">
+          <span></span><span></span>
         </button>
-        <nav class="nav" id="navigation" aria-label="Ana menü">
-          <a href="#hakkimda">Hakkımda</a
-          ><a href="#bdt-act">BDT ve ACT</a
-          ><a href="#calisma-alanlari">Çalışma alanları</a
-          ><a href="#surec">Süreç</a><a href="#sorular">Sorular</a
-          ><a class="btn primary" href="#randevu">Randevu talebi</a>
+
+        <nav class="nav" id="menu" aria-label="Ana menü">
+          <a href="#alanlar">Destek alanları</a>
+          <a href="#hakkimda">Hakkımda</a>
+          <a href="#bdt-act">BDT ve ACT</a>
+          <a href="#surec">Süreç</a>
+          <a href="#sorular">Sorular</a>
+          <a class="btn btn-primary btn-small" href="#randevu">Randevu al</a>
         </nav>
       </div>
     </header>
-    <main id="main">
-  <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="ambient" aria-hidden="true"></div>
 
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">
-          Psikolog Emel Gönül · İstanbul merkezli online görüşmeler
-        </p>
-
-        <h1 id="hero-title">
-          Kendinizi anlamak için<br />
-          <em>birlikte başlayabiliriz.</em>
-        </h1>
-
-        <p class="body-copy">
-          Zihninizi meşgul eden düşünceler, zorlayıcı duygular ya da
-          tekrarlayan ilişkisel güçlükler… Bilişsel Davranışçı Terapi (BDT)
-          ve Kabul ve Adanmışlık Terapisi (ACT) temelli görüşmelerle,
-          yaşadıklarınızı anlamak ve size uygun adımları belirlemek için
-          birlikte çalışabiliriz.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn primary" href="#randevu">
-            Bilgi ve randevu talebi
-            <svg class="icon" aria-hidden="true">
-              <use href="#arrow" />
-            </svg>
-          </a>
-
-          <a class="text-link" href="#hakkimda">
-            Emel Gönül’ü tanıyın
-            <svg class="icon" aria-hidden="true">
-              <use href="#arrow" />
-            </svg>
-          </a>
-        </div>
-
-        <p class="hero-meta">
-          BDT ve ACT odaklı · Yetişkinler ve genç yetişkinler · Bireysel online görüşmeler
-        </p>
-      </div>
-    </div>
-
-    <div class="container hero-bottom">
-      <p>Nereden başlayacağınızı bilmeniz gerekmiyor.</p>
-      <a href="#bdt-act">
-        BDT ve ACT yaklaşımım
-        <svg class="icon" aria-hidden="true">
-          <use href="#arrow" />
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <section
-    class="section about"
-    id="hakkimda"
-    aria-labelledby="about-title"
-  >
-    <div class="container about-grid">
-      <figure class="portrait">
-        <img
-          class="portrait-image"
-          src="assets/emel-gonul.webp"
-          alt="Psikolog Emel Gönül"
-          width="1023"
-          height="1537"
-          loading="lazy"
-          decoding="async"
-        />
-
-        <figcaption class="portrait-label">
-          <strong>Emel Gönül</strong>
-          <span>Psikolog · Online görüşmeler</span>
-        </figcaption>
-      </figure>
-
-            <div class="about-copy">
-        <p class="eyebrow">
-          <span class="section-index">01</span>Tanışalım
-        </p>
-
-        <h2 id="about-title">Merhaba,<br /> ben Emel Gönül.</h2>
-
-        <p class="body-copy">
-          İstanbul Üniversitesi’nde ilk adımlarımı attığım psikoloji
-          yolculuğunda, insanın derin ve biricik iç dünyasını anlamaya ve
-          ona şefkatle eşlik etmeye devam ediyorum. Çalışmalarımın
-          merkezinde, insana ve yaşama geniş bir pencereden bakan
-          bağlamsal bakış açısı yer alıyor. Beck Enstitüsü bünyesinde
-          aldığım Bilişsel Davranışçı Terapi eğitimi ile ACT Türkiye
-          bünyesinde aldığım Kabul ve Adanmışlık Terapisi eğitimleri,
-          bu yolda bana rehberlik eden önemli kaynaklar arasında
-          yer alıyor.
-        </p>
-
-        <p class="body-copy">
-          Temel olarak iki alanda çalışmalarımı yürütüyorum. Bunlardan
-          ilki, sınavlara hazırlanan öğrenciler ve genç yetişkin bireyler.
-          Sınava hazırlık süreci yalnızca ders çalışmaktan ya da akademik
-          bir tempodan ibaret değildir. Gelecek kaygısını, performans
-          baskısını ve belirsizlikleri de beraberinde getirebilen,
-          psikolojik olarak zorlayıcı bir dönemdir. Artan stres, kişinin
-          kendi potansiyelini ortaya koymasını güçleştirebilir.
-          Böyle zamanlarda zihinsel ve duygusal dengeyi gözetmek,
-          hissedilen yükü paylaşabilmek adına destek almak kıymetli
-          bir ihtiyaç hâline gelebilir. Sınav döneminin getirdiği kaygıyı
-          şefkatle karşılamak, kişinin kendi imkânlarını daha sakin bir
-          yerden değerlendirmesine eşlik etmek ve süreci daha
-          sürdürülebilir kılmak için öğrenciler ve genç yetişkinlerle
-          birlikte yürüyoruz.
-        </p>
-
-        <p class="body-copy">
-          Bir diğer çalışma alanım ise yaşamın getirdiği sorumluluklar
-          ya da beklenmedik dönüm noktaları karşısında dengesini ve
-          iç huzurunu bulmaya ihtiyaç duyan yetişkinler. Hayatın
-          getirdiği zorluklarla baş etmekte, yaşamda kendisi için
-          anlamlı olanı bulmakta ya da bu doğrultuda adım atmakta
-          zorlanılan dönemleri birlikte değerlendiriyoruz.
-          Bağlamsal bakış açısının sunduğu esneklikle görüşmelerimizi
-          ihtiyaçlarınıza göre şekillendiriyor; süreci sizin hazır
-          oluşunuza ve kendi ritminize özen göstererek birlikte örüyoruz.
-        </p>
-
-        <p class="body-copy">
-          Kendi hazır oluşunuza, adımlarınıza ve ruhunuzun sesine
-          şefkatle alan açan, yargılardan uzak bir ortamda sizinle
-          buluşmayı önemsiyorum. Yaşadıklarınızı ve ihtiyaçlarınızı
-          birlikte değerlendirebileceğimiz, farkındalıklarınıza özenle
-          eşlik edebileceğimiz bu alana hoş geldiniz.
-        </p>
-
-        <p class="about-note">İyi ki geldiniz…</p>
-
-        <a class="text-link" href="#bdt-act">
-          BDT ve ACT ile nasıl çalışıyorum?
-          <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section
-    class="section methods"
-    id="bdt-act"
-    aria-labelledby="methods-title"
-  >
-    <div class="container">
-      <div class="methods-intro">
-        <p class="eyebrow">
-          <span class="section-index">02</span>Çalışma yaklaşımlarım
-        </p>
-        <h2 id="methods-title">
-          Bilişsel Davranışçı Terapi<br /> ve Kabul ve Adanmışlık Terapisi
-        </h2>
-        <p class="body-copy">
-          Görüşmelerimde ağırlıklı olarak Bilişsel Davranışçı Terapi (BDT)
-          ve Kabul ve Adanmışlık Terapisi (ACT) yaklaşımlarından
-          yararlanıyorum. Her ikisi de araştırmalarla desteklenen,
-          yapılandırılmış ve iş birliğine dayalı yaklaşımlardır. Hangisine
-          ne ölçüde yer vereceğimizi, ihtiyaçlarınızı birlikte
-          değerlendirerek belirleriz.
-        </p>
-      </div>
-
-      <div class="methods-grid">
-        <article class="method-card">
-          <div class="method-head">
-            <span class="method-abbr" aria-hidden="true">BDT</span>
-            <div>
-              <h3>Bilişsel Davranışçı Terapi</h3>
-              <p class="method-source">Beck Enstitüsü · BDT eğitimi</p>
+    <main id="icerik">
+      <section class="hero" id="ust" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <p class="hero-name">Psikolog Emel Gönül</p>
+            <h1 id="hero-title">
+              Kaygı, sınav stresi ve zorlayıcı dönemler için
+              online psikolojik destek
+            </h1>
+            <p class="hero-lead">
+              Bilişsel Davranışçı Terapi (BDT) ve Kabul ve Adanmışlık Terapisi
+              (ACT) temelli bireysel görüşmeler. Bulunduğunuz yerden,
+              Google Meet ya da Zoom üzerinden.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://ig.me/m/psk.emelgonul"
+                target="_blank" rel="noopener noreferrer">
+                Randevu için mesaj gönderin
+              </a>
+              <a class="link" href="#hakkimda">Önce beni tanıyın</a>
             </div>
+            <p class="hero-note">
+              Mesajınızda adınızı ve size uygun gün ile saatleri yazmanız yeterli.
+            </p>
           </div>
-          <p>
-            Düşünceler, duygular ve davranışlar arasındaki bağı ele alır.
-            Zorlandığınız anlarda zihninizden geçenleri fark etmeyi, sizi
-            zorlayan düşünce ve davranış örüntülerini birlikte incelemeyi ve
-            bunlarla baş etmek için somut beceriler geliştirmeyi amaçlar.
-          </p>
-          <ul class="method-list">
-            <li>Kaygıyı besleyen düşünce kalıplarını fark etmek</li>
-            <li>Kaçınma ve erteleme döngülerini ele almak</li>
-            <li>Günlük yaşamda uygulanabilecek somut adımlar belirlemek</li>
-          </ul>
-        </article>
 
-        <article class="method-card">
-          <div class="method-head">
-            <span class="method-abbr" aria-hidden="true">ACT</span>
-            <div>
-              <h3>Kabul ve Adanmışlık Terapisi</h3>
-              <p class="method-source">ACT Türkiye · ACT eğitimleri</p>
+          <figure class="hero-photo">
+            <img class="hero-dandelion" src="assets/dandelion.webp" alt=""
+              width="780" height="780" aria-hidden="true" />
+            <div class="seeds" aria-hidden="true">
+              <img src="assets/dandelion-seed.webp" alt="" width="224" height="123" />
+              <img src="assets/dandelion-seed.webp" alt="" width="224" height="123" />
+              <img src="assets/dandelion-seed.webp" alt="" width="224" height="123" />
             </div>
+            <img class="hero-portrait" src="assets/emel-gonul.webp"
+              alt="Psikolog Emel Gönül" width="1023" height="1537"
+              fetchpriority="high" />
+            <figcaption>
+              <strong>Emel Gönül</strong>
+              Psikolog, İstanbul Üniversitesi
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap">
+          <dl class="facts">
+            <div>
+              <dt>Seans süresi</dt>
+              <dd>45 dakika</dd>
+            </div>
+            <div>
+              <dt>Görüşme şekli</dt>
+              <dd>Online, Google Meet ya da Zoom</dd>
+            </div>
+            <div>
+              <dt>Yaklaşım</dt>
+              <dd>BDT ve ACT</dd>
+            </div>
+            <div>
+              <dt>Kimlerle çalışıyorum</dt>
+              <dd>Yetişkinler, genç yetişkinler ve sınava hazırlanan öğrenciler</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section areas" id="alanlar" aria-labelledby="areas-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="areas-title">Hangi konularda destek alabilirsiniz?</h2>
+            <p>
+              Aşağıdakiler en sık birlikte çalıştığım konular. Yaşadığınız şey
+              bunlardan birine tam uymuyorsa da yazabilirsiniz; ilk mesajda
+              konuyu netleştirmeniz gerekmez.
+            </p>
           </div>
-          <p>
-            Zor düşünce ve duygularla mücadele etmek yerine onlara yer
-            açabilmeyi ve sizin için değerli olan yönde adım atmayı
-            hedefler. Merkezinde psikolojik esneklik, yani içinde
-            bulunduğunuz âna açık kalarak değerleriniz doğrultusunda hareket
-            edebilme becerisi yer alır.
-          </p>
-          <ul class="method-list">
-            <li>Sizin için anlamlı olanı ve değerlerinizi netleştirmek</li>
-            <li>Zor duygu ve düşüncelerle daha esnek bir ilişki kurmak</li>
-            <li>Değerleriniz doğrultusunda kararlı adımlar atmak</li>
-          </ul>
-        </article>
-      </div>
 
-      <p class="methods-note">
-        Bağlamsal bir bakış açısıyla, yaşadıklarınızı yaşam öykünüz ve içinde
-        bulunduğunuz koşullarla birlikte ele alırız.
-      </p>
-    </div>
-  </section>
+          <div class="areas-grid">
+            <article class="area">
+              <h3>Kaygı ve stres</h3>
+              <p>
+                Zihnin sürekli “ya olursa” diye çalıştığı, bedenin de
+                gerginlikle eşlik ettiği dönemler.
+              </p>
+              <p class="area-examples">
+                <span>Örneğin:</span> sürekli endişelenmek, uykuya dalmakta
+                zorlanmak, kontrolü kaybetme hissi, küçük işlerin gözde büyümesi.
+              </p>
+            </article>
 
-  <section
-    class="section approach"
-    id="yaklasim"
-    aria-labelledby="approach-title"
-  >
-    <div class="container">
-      <div class="approach-intro">
-        <p class="eyebrow">Görüşmelerimize dair</p>
-        <h2 id="approach-title">
-          Sizin deneyiminiz,<br /> sizin ritminiz.
-        </h2>
-        <p class="body-copy">
-          Her insanın yaşam öyküsü, ihtiyaçları ve hazır oluşu kendine
-          özgüdür. Görüşmelerimizde yaşadıklarınıza bu özenle yaklaşır;
-          size nasıl eşlik edebileceğimizi birlikte değerlendiririz.
-        </p>
-      </div>
+            <article class="area">
+              <h3>Sınav ve performans kaygısı</h3>
+              <p>
+                YKS, LGS, KPSS gibi sınavlara hazırlık süreci ve beraberinde
+                gelen performans baskısı.
+              </p>
+              <p class="area-examples">
+                <span>Örneğin:</span> çalışırken odaklanamamak, deneme
+                sonuçlarına göre değişen ruh hâli, sınav anında zihnin
+                boşalması, sürekli ertelemek.
+              </p>
+            </article>
 
-      <div class="approach-grid">
-        <article>
-          <span class="approach-label">ÖZENLE DİNLEMEK</span>
-          <h3>Olduğunuz hâlinizle karşılanmak</h3>
-          <p>
-            Yaşadıklarınızı belirli bir sırayla ya da eksiksiz anlatmanız
-            gerekmez. Kendinizi ifade edebildiğiniz yerden başlayabilir;
-            henüz paylaşmaya hazır olmadığınız konular için zamana
-            ihtiyaç duyabilirsiniz.
-          </p>
-        </article>
+            <article class="area">
+              <h3>Kendilik, ilişkiler ve sınırlar</h3>
+              <p>
+                Kendinizle ve başkalarıyla kurduğunuz ilişkide zorlandığınız
+                yerler.
+              </p>
+              <p class="area-examples">
+                <span>Örneğin:</span> hayır diyememek, kendinizi sürekli
+                eleştirmek, ilişkilerde tekrar eden çatışmalar.
+              </p>
+            </article>
 
-        <article>
-          <span class="approach-label">BİRLİKTE ANLAMAK</span>
-          <h3>Deneyimlerinize yer açmak</h3>
-          <p>
-            Duygularınızı, düşüncelerinizi ve yaşamınızdaki ilişkileri,
-            içinde bulunduğunuz koşullarla birlikte ele alırız.
-            Sizin için zorlayıcı olanları ve ihtiyaç duyduğunuz desteği
-            birlikte anlamaya çalışırız.
-          </p>
-        </article>
-
-        <article>
-          <span class="approach-label">SİZİN RİTMİNİZDE</span>
-          <h3>Adımları birlikte değerlendirmek</h3>
-          <p>
-            Yaşamınızda nelerin önemli olduğunu ve hangi değişimlere
-            ihtiyaç duyduğunuzu birlikte değerlendiririz. Süreci,
-            hazır oluşunuzu ve geri bildirimlerinizi gözeterek
-            şekillendiririz.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section services" id="calisma-alanlari" aria-labelledby="services-title">
-  <div class="container services-layout">
-    <div class="section-heading">
-      <p class="eyebrow">
-        <span class="section-index">03</span>Çalışma alanları
-      </p>
-
-      <h2 id="services-title">
-        Yaşamın farklı<br /> dönemlerinde, birlikte.
-      </h2>
-
-      <p class="body-copy">
-        Bazen yaşadıklarımızı anlamlandırmak, bazen de taşıdığımız yükü
-        paylaşmak için desteğe ihtiyaç duyabiliriz. Size eşlik edebilecek
-        bir süreci birlikte değerlendirebiliriz.
-      </p>
-    </div>
-
-    <div class="service-content">
-      <div class="service-grid">
-        <article class="service">
-          <figure class="service-art">
-            <img src="assets/kaygi-stres.webp" alt=""
-              width="720" height="720" loading="lazy" decoding="async" />
-          </figure>
-          <h3>Kaygı ve stres</h3>
-          <p>
-            Belirsizliklerin, zihninizi meşgul eden düşüncelerin ve günlük
-            yaşamın yükünün sizde nasıl bir karşılık bulduğunu birlikte
-            değerlendirebiliriz.
-          </p>
-          <span class="service-no">01</span>
-        </article>
-
-        <article class="service">
-          <figure class="service-art">
-            <img src="assets/sinav-performans.webp" alt=""
-              width="1024" height="1024" loading="lazy" decoding="async" />
-          </figure>
-          <h3>Sınav ve performans kaygısı</h3>
-          <p>
-            Hazırlık sürecinde hissettiğiniz baskıyı, beklentileri ve
-            belirsizlikleri birlikte ele alabilir; ihtiyaçlarınıza ve
-            kendi ritminize yer açabiliriz.
-          </p>
-          <span class="service-no">02</span>
-        </article>
-
-        <article class="service">
-          <figure class="service-art">
-            <img src="assets/kendilik-iliskiler.webp" alt=""
-              width="1024" height="1024" loading="lazy" decoding="async" />
-          </figure>
-          <h3>Kendilik, ilişkiler ve sınırlar</h3>
-          <p>
-            Kendinizle ve başkalarıyla kurduğunuz ilişkilerde
-            hissettiklerinize, ihtiyaçlarınıza ve sınırlarınıza birlikte
-            özenle bakabiliriz.
-          </p>
-          <span class="service-no">03</span>
-        </article>
-
-        <article class="service">
-          <figure class="service-art">
-            <img src="assets/yasam-degisimleri.webp" alt=""
-              width="1024" height="1024" loading="lazy" decoding="async" />
-          </figure>
-          <h3>Genç yetişkinlik ve yaşam değişimleri</h3>
-          <p>
-            Yeni başlangıçların, değişen sorumlulukların ve dönüm
-            noktalarının sizde uyandırdıklarını birlikte değerlendirerek
-            sizin için anlamlı olan yönlere bakabiliriz.
-          </p>
-          <span class="service-no">04</span>
-        </article>
-      </div>
-
-      <p class="services-note">
-        Deneyimlerinizin bu başlıklardan biriyle tam olarak örtüşmesi
-        gerekmez. İhtiyaç duyduğunuz desteği ve size nasıl eşlik
-        edebileceğimi birlikte değerlendirebiliriz.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section process" id="surec" aria-labelledby="process-title">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">
-          <span class="section-index">04</span>Nasıl ilerliyoruz?
-        </p>
-        <h2 id="process-title">
-          İlk adımdan itibaren,<br /> birlikte.
-        </h2>
-      </div>
-
-      <p class="body-copy">
-        Sürecin nasıl ilerleyeceğine dair sorularınızın olması doğal.
-        İhtiyaçlarınızı ve beklentilerinizi, hazır olduğunuz yerden
-        başlayarak birlikte değerlendirebiliriz.
-      </p>
-    </div>
-
-    <div class="process-grid">
-      <article class="step">
-        <div class="step-top">
-          <span class="step-number">01</span>
-          <svg class="icon" aria-hidden="true"><use href="#chat" /></svg>
+            <article class="area">
+              <h3>Genç yetişkinlik ve yaşam değişimleri</h3>
+              <p>
+                Üniversite, ilk iş, taşınma ya da ayrılık gibi dönüm noktaları.
+              </p>
+              <p class="area-examples">
+                <span>Örneğin:</span> ne istediğinizi bilememek, karar vermekte
+                zorlanmak, yeni bir düzene alışamamak.
+              </p>
+            </article>
+          </div>
         </div>
-        <h3>İlk temas</h3>
-        <p>
-          Görüşme biçimi, süre, ücret ve uygun saatlerle ilgili bilgi
-          alabilirsiniz. İlk görüşme öncesinde aklınızdaki soruları ve
-          sürece ilişkin ayrıntıları birlikte netleştirebiliriz.
-        </p>
-      </article>
+      </section>
 
-      <article class="step">
-        <div class="step-top">
-          <span class="step-number">02</span>
-          <svg class="icon" aria-hidden="true"><use href="#screen" /></svg>
+      <section class="section about" id="hakkimda" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div class="about-side">
+            <blockquote class="about-quote">
+              <p>
+                Kendi hazır oluşunuza ve adımlarınıza alan açan, yargılardan
+                uzak bir ortamda sizinle buluşmayı önemsiyorum.
+              </p>
+            </blockquote>
+
+            <dl class="credentials">
+              <div>
+                <dt>Psikoloji eğitimi</dt>
+                <dd>İstanbul Üniversitesi</dd>
+              </div>
+              <div>
+                <dt>Bilişsel Davranışçı Terapi eğitimi</dt>
+                <dd>Beck Enstitüsü</dd>
+              </div>
+              <div>
+                <dt>Kabul ve Adanmışlık Terapisi eğitimleri</dt>
+                <dd>ACT Türkiye</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about-text">
+            <h2 id="about-title">Merhaba, ben Emel Gönül.</h2>
+            <p>
+              Psikoloji yolculuğuma İstanbul Üniversitesi’nde başladım. O günden
+              bu yana insanın kendine özgü iç dünyasını anlamaya ve ona şefkatle
+              eşlik etmeye çalışıyorum. Çalışmalarımın merkezinde, insana ve
+              yaşama geniş bir pencereden bakan bağlamsal bir bakış açısı var.
+              Beck Enstitüsü’nde aldığım Bilişsel Davranışçı Terapi eğitimi ve
+              ACT Türkiye’de aldığım Kabul ve Adanmışlık Terapisi eğitimleri bu
+              yolda en çok yararlandığım kaynaklar.
+            </p>
+            <p>
+              İki grupla daha yoğun çalışıyorum. İlki, sınavlara hazırlanan
+              öğrenciler ve genç yetişkinler. Sınava hazırlık yalnızca ders
+              çalışmaktan ibaret değil; gelecek kaygısı, performans baskısı ve
+              belirsizlikle dolu, yorucu bir dönem. Artan stres, kişinin
+              potansiyelini ortaya koymasını zorlaştırabiliyor. Bu dönemde
+              kaygıyı şefkatle karşılamayı ve süreci daha sürdürülebilir
+              kılmayı birlikte çalışıyoruz.
+            </p>
+            <p>
+              İkincisi, yaşamın getirdiği sorumluluklar ya da beklenmedik dönüm
+              noktaları karşısında dengesini yeniden bulmak isteyen yetişkinler.
+              Zorlandığınız dönemi, sizin için anlamlı olanı ve o yönde
+              atabileceğiniz adımları birlikte ele alıyoruz. Görüşmeleri
+              ihtiyaçlarınıza göre şekillendiriyor, sizin hızınızda ilerliyoruz.
+            </p>
+          </div>
         </div>
-        <h3>Birbirimizi tanımak</h3>
-        <p>
-          Sizi buraya getiren deneyimlere, beklentilerinize ve
-          ihtiyaçlarınıza birlikte bakarız. Görüşmelerin çerçevesini ve
-          size nasıl eşlik edebileceğimi değerlendiririz.
-        </p>
-      </article>
+      </section>
 
-      <article class="step">
-        <div class="step-top">
-          <span class="step-number">03</span>
-          <svg class="icon" aria-hidden="true"><use href="#leaf" /></svg>
+      <section class="section methods" id="bdt-act" aria-labelledby="methods-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="methods-title">BDT ve ACT ile nasıl çalışıyorum?</h2>
+            <p>
+              Görüşmelerde ağırlıklı olarak bu iki yaklaşımdan yararlanıyorum.
+              İkisi de araştırmalarla desteklenen, yapılandırılmış yaklaşımlar.
+              Hangisine ne kadar yer vereceğimize, neye ihtiyaç duyduğunuza
+              bakarak birlikte karar veriyoruz.
+            </p>
+          </div>
+
+          <div class="methods-grid">
+            <article class="method">
+              <h3>
+                <abbr title="Bilişsel Davranışçı Terapi">BDT</abbr>
+                <span>Bilişsel Davranışçı Terapi</span>
+              </h3>
+              <p>
+                Düşünce, duygu ve davranış arasındaki bağa odaklanır. Zorlandığınız
+                anlarda aklınızdan geçenleri fark etmeyi ve sizi zorlayan
+                döngüleri değiştirmeyi hedefler.
+              </p>
+              <ul>
+                <li>Kaygıyı besleyen düşünce kalıplarını fark etmek</li>
+                <li>Kaçınma ve erteleme döngülerini ele almak</li>
+                <li>Günlük hayatta deneyebileceğiniz küçük adımlar belirlemek</li>
+              </ul>
+            </article>
+
+            <article class="method">
+              <h3>
+                <abbr title="Kabul ve Adanmışlık Terapisi">ACT</abbr>
+                <span>Kabul ve Adanmışlık Terapisi</span>
+              </h3>
+              <p>
+                Zor düşünce ve duygularla savaşmak yerine onlara yer açmayı ve
+                sizin için değerli olan yönde ilerlemeyi hedefler. Merkezinde
+                psikolojik esneklik vardır.
+              </p>
+              <ul>
+                <li>Sizin için neyin önemli olduğunu netleştirmek</li>
+                <li>Zor duygularla daha esnek bir ilişki kurmak</li>
+                <li>Değerleriniz doğrultusunda adım atmak</li>
+              </ul>
+            </article>
+          </div>
+
+          <figure class="example">
+            <figcaption class="example-label">Bir örnek üzerinden</figcaption>
+            <blockquote class="example-thought">
+              Sınava iki ay kala aklınıza sık sık “yine başaramayacağım”
+              düşüncesi geliyor.
+            </blockquote>
+            <div class="example-grid">
+              <div>
+                <h3>BDT ile</h3>
+                <p>
+                  Bu düşüncenin neye dayandığını, size nasıl hissettirdiğini ve
+                  sizi nelerden uzaklaştırdığını birlikte inceleriz. Daha
+                  dengeli bir bakışla çalışma düzeninize küçük adımlarla döneriz.
+                </p>
+              </div>
+              <div>
+                <h3>ACT ile</h3>
+                <p>
+                  Düşünce gelse de onunla tartışmaya girmeden, sizin için önemli
+                  olan hedefe doğru çalışmaya devam edebilmenin yollarını
+                  ararız.
+                </p>
+              </div>
+            </div>
+          </figure>
         </div>
-        <h3>Sizin ritminizde ilerlemek</h3>
-        <p>
-          Süreç boyunca sizin için önemli olanları, değişen ihtiyaçlarınızı
-          ve deneyimlerinizi birlikte değerlendiririz. Hazır oluşunuza ve
-          geri bildirimlerinize özen göstererek ilerleriz.
-        </p>
-      </article>
-    </div>
+      </section>
 
-    <p class="process-bottom">
-      Her insanın hazır oluşu ve ilerleyişi kendine özgüdür.
-    </p>
-  </div>
-</section>
+      <section class="section process" id="surec" aria-labelledby="process-title">
+        <div class="wrap process-grid">
+          <div class="section-head">
+            <h2 id="process-title">İlk görüşmeye nasıl ulaşırsınız?</h2>
+            <p>
+              Süreç kısa ve sade. Aklınıza takılan bir şey olursa mesajınızda
+              sormanız yeterli.
+            </p>
+          </div>
 
-<section class="section faq" id="sorular" aria-labelledby="faq-title">
-  <div class="container faq-grid">
-    <div class="faq-intro">
-      <p class="eyebrow">
-        <span class="section-index">05</span>Merak ettikleriniz
-      </p>
-      <h2 id="faq-title">Başlamadan önce.</h2>
-      <p class="body-copy">
-        İlk adımı değerlendirirken aklınızda sorular olabilir. Burada
-        yer almayan sorularınızı da görüşme öncesinde paylaşabilirsiniz.
-      </p>
-    </div>
+          <ol class="steps">
+            <li>
+              <h3>Mesaj gönderin</h3>
+              <p>
+                Instagram’dan adınızı ve size uygun gün ile saatleri yazın.
+                İsterseniz destek almak istediğiniz konuyu kısaca ekleyebilirsiniz.
+              </p>
+            </li>
+            <li>
+              <h3>Saati ve ücreti netleştirelim</h3>
+              <p>
+                Uygun saatleri ve güncel ücret bilgisini size iletirim; randevu
+                saatini birlikte belirleriz.
+              </p>
+            </li>
+            <li>
+              <h3>Bağlantınız gelsin</h3>
+              <p>
+                Randevudan önce Google Meet ya da Zoom bağlantısı size gönderilir.
+                Sessiz ve rahat konuşabileceğiniz bir oda yeterli.
+              </p>
+            </li>
+            <li>
+              <h3>İlk görüşme</h3>
+              <p>
+                Sizi destek aramaya yönelten şeyi konuşur, nasıl ilerlemek
+                istediğimize birlikte karar veririz.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-    <div class="faq-list">
-      <details>
-        <summary>Nereden başlayacağımı bilmiyorsam?</summary>
-        <p>
-          Yaşadıklarınıza bir isim koymanız ya da önceden hazırlık yapmanız
-          gerekmez. Sizi destek aramaya yöneltenlerden başlayabilir,
-          deneyimlerinizi birlikte anlamlandırabiliriz.
-        </p>
-      </details>
+      <section class="section faq" id="sorular" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <div class="section-head">
+            <h2 id="faq-title">Sık sorulan sorular</h2>
+            <p>
+              Burada yanıtını bulamadığınız soruları mesajla
+              <a class="link" href="https://ig.me/m/psk.emelgonul"
+                target="_blank" rel="noopener noreferrer">sorabilirsiniz</a>.
+            </p>
+          </div>
 
-      <details>
-        <summary>BDT ile ACT arasındaki fark nedir?</summary>
-        <p>
-          BDT, zorlandığınız durumlardaki düşünce ve davranış örüntülerini
-          incelemeye ve bunları değiştirmeye yönelik beceriler
-          geliştirmeye odaklanır. ACT ise düşünce ve duygularla kurduğunuz
-          ilişkiyi esnetmeye ve sizin için değerli olan yönde adım atmaya
-          odaklanır. İki yaklaşım birbirini tamamlayabilir; hangisinin
-          ağırlık kazanacağını ihtiyaçlarınıza göre birlikte belirleriz.
-        </p>
-      </details>
+          <div class="faq-list">
+            <details>
+              <summary>Nereden başlayacağımı bilmiyorum, yine de yazabilir miyim?</summary>
+              <p>
+                Evet. Yaşadığınıza bir isim koymanız ya da önceden hazırlık
+                yapmanız gerekmiyor. İlk görüşmede sizi destek aramaya yönelten
+                şeyden başlarız.
+              </p>
+            </details>
+            <details>
+              <summary>Bir seans ne kadar sürüyor, ne sıklıkla görüşüyoruz?</summary>
+              <p>
+                Seanslar 45 dakika sürüyor. Görüşme sıklığını ihtiyaçlarınıza
+                göre birlikte belirliyoruz; sürecin uzunluğu kişiden kişiye
+                değişebilir.
+              </p>
+            </details>
+            <details>
+              <summary>Seans ücreti ne kadar?</summary>
+              <p>
+                Güncel ücret bilgisini, Instagram’dan yazdığınızda uygun
+                saatlerle birlikte paylaşıyorum.
+              </p>
+            </details>
+            <details>
+              <summary>Online görüşme nasıl yapılıyor?</summary>
+              <p>
+                Görüşmeler Google Meet ya da Zoom üzerinden yapılıyor ve
+                bağlantı randevudan önce size gönderiliyor. Kamerası ve
+                mikrofonu olan bir cihaz, iyi bir internet bağlantısı ve
+                kimsenin sizi duymayacağı bir oda yeterli. Online görüşmenin
+                sizin için uygun olup olmadığını ilk görüşmede de konuşuruz.
+              </p>
+            </details>
+            <details>
+              <summary>BDT ile ACT arasındaki fark nedir?</summary>
+              <p>
+                BDT, sizi zorlayan düşünce ve davranış örüntülerini inceleyip
+                değiştirmeye odaklanır. ACT ise düşünce ve duygularla kurduğunuz
+                ilişkiyi esnetmeye ve sizin için değerli olan yönde adım atmaya
+                odaklanır. İki yaklaşım birbirini tamamlayabilir; hangisinin
+                ağırlık kazanacağını ihtiyaçlarınıza göre belirleriz.
+              </p>
+            </details>
+            <details>
+              <summary>Görüşmeler arasında yapmam gereken çalışmalar olur mu?</summary>
+              <p>
+                Görüşmede konuştuklarımızı günlük hayata taşımak için küçük
+                uygulamalar önerebilirim. Bunları zorunlu ödevler olarak değil,
+                size uygun ölçüde birlikte belirlediğimiz adımlar olarak ele
+                alıyoruz.
+              </p>
+            </details>
+            <details>
+              <summary>Paylaştıklarım gizli kalıyor mu?</summary>
+              <p>
+                Gizliliğin kapsamını ve sınırlarını ilk görüşmede açıkça
+                konuşuyoruz. Online görüşmelerde dikkat etmemiz gerekenleri de
+                o zaman birlikte ele alıyoruz.
+              </p>
+            </details>
+            <details>
+              <summary>İlk görüşmede her şeyi anlatmam gerekir mi?</summary>
+              <p>
+                Hayır. Hazır olduğunuz yerden başlarsınız; henüz konuşmak
+                istemediğiniz konular için zamana ihtiyacınız olduğunu
+                söylemeniz yeterli.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
 
-      <details>
-        <summary>BDT ve ACT online görüşmelerde de uygulanabilir mi?</summary>
-        <p>
-          Evet. Her iki yaklaşım da yapılandırılmış ve iş birliğine dayalı
-          olduğu için online görüşmelerde de uygulanabilir. Online
-          görüşmenin sizin için uygun olup olmadığını ilk görüşmede ayrıca
-          değerlendiririz.
-        </p>
-      </details>
+      <section class="contact" id="randevu" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+          <div class="contact-text">
+            <img class="contact-dandelion" src="assets/dandelion.webp" alt=""
+              width="780" height="780" aria-hidden="true" loading="lazy" />
+            <h2 id="contact-title">Hazır olduğunuzda bir mesaj yeterli.</h2>
+            <p>
+              Instagram’dan yazdığınızda size uygun saatleri ve ücret bilgisini
+              iletirim. Randevudan önce görüşme bağlantınız gönderilir.
+            </p>
+          </div>
 
-      <details>
-        <summary>Görüşmeler arasında yapmam gereken çalışmalar olur mu?</summary>
-        <p>
-          BDT ve ACT'de, görüşmelerde konuştuklarımızı günlük yaşama
-          taşımak için küçük uygulamalar önerilebilir. Bunları zorunlu
-          ödevler olarak değil, size uygun ölçüde ve birlikte
-          belirlediğimiz adımlar olarak ele alırız.
-        </p>
-      </details>
+          <div class="contact-box">
+            <p class="contact-box-title">Mesajınızda şunlar yeterli:</p>
+            <ul>
+              <li>Adınız</li>
+              <li>Size uygun gün ve saatler</li>
+              <li>İsterseniz, destek almak istediğiniz konuya dair kısa bir not</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="https://ig.me/m/psk.emelgonul"
+              target="_blank" rel="noopener noreferrer">
+              Randevu için mesaj gönderin
+            </a>
+            <p class="contact-alt">
+              Instagram:
+              <a class="link" href="https://www.instagram.com/psk.emelgonul/"
+                target="_blank" rel="noopener noreferrer">@psk.emelgonul</a>
+            </p>
+            <p class="crisis">
+              Bu kanal acil durumlar için uygun değildir. Kendinizi ya da bir
+              başkasını tehlikede hissediyorsanız lütfen
+              <a href="tel:112">112</a>’yi arayın.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-      <details>
-        <summary>Online görüşme için nasıl bir ortam hazırlayabilirim?</summary>
-        <p>
-          İnternet bağlantısı, kamera ve mikrofonu olan bir cihaz ile
-          kendinizi rahatça ifade edebileceğiniz, mahremiyetinizi
-          koruyabileceğiniz bir ortam hazırlamanız yardımcı olur.
-          Bağlantı bilgileri görüşme öncesinde paylaşılır. Online
-          görüşmenin ihtiyaçlarınıza uygunluğunu ayrıca değerlendiririz.
-        </p>
-      </details>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="#ust">
+            <img class="brand-logo" src="assets/emel-gonul-logo.webp"
+              width="620" height="398" alt="" loading="lazy" />
+            <span class="brand-text">
+              <span class="brand-name">Emel Gönül</span>
+              <span class="brand-sub">Psikolog</span>
+            </span>
+          </a>
+          <p class="footer-about">
+            BDT ve ACT temelli online bireysel görüşmeler. İstanbul.
+          </p>
+        </div>
 
-      <details>
-        <summary>
-          Görüşmelerin süresi, sıklığı ve ücretini nasıl öğrenebilirim?
-        </summary>
-        <p>
-          Süre ve ücret bilgisi için görüşme öncesinde iletişime
-          geçebilirsiniz. Görüşme sıklığını ihtiyaçlarınız doğrultusunda
-          birlikte değerlendiririz. Sürecin uzunluğu kişiye ve
-          ihtiyaçlarına göre değişebilir.
-        </p>
-      </details>
-
-      <details>
-        <summary>Paylaştıklarımın gizliliği nasıl ele alınır?</summary>
-        <p>
-          Gizliliğin kapsamını, sınırlarını ve online görüşmelerde
-          dikkat edeceğimiz noktaları ilk görüşmede birlikte ele alırız.
-          Bu konudaki sorularınızı başlangıçta paylaşabilirsiniz.
-        </p>
-      </details>
-
-      <details>
-        <summary>Görüşmelerin odağını nasıl belirleriz?</summary>
-        <p>
-          Yaşadıklarınızın, ihtiyaçlarınızın ve sizin için önemli olanların
-          üzerinde birlikte dururuz. Sürecin odağını karşılıklı
-          değerlendirmelerimizle belirler; zaman içinde değişen
-          ihtiyaçlarınıza da yer açarız.
-        </p>
-      </details>
-
-      <details>
-        <summary>İlk görüşmede her şeyi paylaşmam gerekir mi?</summary>
-        <p>
-          Bütün yaşam öykünüzü tek seferde aktarmanız gerekmez.
-          Hazır olduğunuz yerden başlayabilir, henüz paylaşmak
-          istemediğiniz konular için zamana ihtiyaç duyduğunuzu
-          belirtebilirsiniz.
-        </p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="appointment" id="randevu" aria-labelledby="appointment-title">
-  <div class="container appointment-inner">
-    <div class="appointment-copy">
-      <p class="eyebrow">
-        <span class="section-index">06</span>Bilgi ve randevu
-      </p>
-      <h2 id="appointment-title">Hazır hissettiğinizde,<br /> birlikte değerlendirebiliriz.</h2>
-      <p class="body-copy">
-        Görüşme biçimi, süre, ücret ve uygun saatler hakkında bilgi almak
-        ya da randevu talebinde bulunmak için bana doğrudan mesaj
-        gönderebilirsiniz. Randevu, karşılıklı iletişimle netleştirilir.
-      </p>
-
-      <ol class="appointment-steps">
-        <li><span>01</span>Mesaj gönderin</li>
-        <li><span>02</span>Size uygun gün ve saati birlikte belirleyelim</li>
-        <li><span>03</span>Online görüşme bağlantınız size iletilsin</li>
-      </ol>
-    </div>
-
-    <div class="contact-card">
-      <p class="contact-card-title">Mesajınızda şunları yazmanız yeterli:</p>
-      <ul class="contact-hints">
-        <li>Adınız</li>
-        <li>Görüşme için uygun olduğunuz gün ve saatler</li>
-        <li>İsterseniz, destek almak istediğiniz konuya dair kısa bir not</li>
-      </ul>
-
-      <a class="btn primary contact-main" href="https://ig.me/m/psk.emelgonul"
-        target="_blank" rel="noopener noreferrer">
-        Instagram'dan mesaj gönderin
-        <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-      </a>
-      <a class="text-link contact-alt" href="https://www.instagram.com/psk.emelgonul/"
-        target="_blank" rel="noopener noreferrer">
-        Instagram profilini görüntüleyin
-        <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-      </a>
-
-      <p class="contact-meta">İstanbul merkezli · Online bireysel görüşmeler</p>
-
-      <p class="crisis-note" role="note">
-        Bu kanallar acil durumlar için uygun değildir. Kendinizi ya da bir
-        başkasını tehlikede hissediyorsanız lütfen <a href="tel:112">112</a>
-        Acil Çağrı Merkezi'ni arayın.
-      </p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="footer" id="iletisim">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-                <a class="brand" href="#home">
-          <img class="brand-logo"
-            src="assets/emel-gonul-logo.webp"
-            width="620" height="398"
-            alt="" aria-hidden="true" decoding="async" />
-          <span>
-            <span class="brand-name">Emel Gönül</span>
-            <span class="brand-sub">PSİKOLOG</span>
-          </span>
-        </a>
-        <p class="footer-description">
-          Yaşadıklarınızı anlamak, ihtiyaçlarınızı fark etmek ve size uygun
-          adımları birlikte belirlemek için.
-        </p>
-      </div>
-
-      <div>
-        <h3>Sayfayı keşfedin</h3>
-        <div class="footer-links">
+        <nav class="footer-nav" aria-label="Alt menü">
+          <a href="#alanlar">Destek alanları</a>
           <a href="#hakkimda">Hakkımda</a>
           <a href="#bdt-act">BDT ve ACT</a>
-          <a href="#yaklasim">Görüşmelerimize dair</a>
-          <a href="#calisma-alanlari">Çalışma alanları</a>
-          <a href="#surec">Görüşme süreci</a>
+          <a href="#surec">Süreç</a>
           <a href="#sorular">Sık sorulan sorular</a>
+          <a href="#randevu">Randevu</a>
+        </nav>
+
+        <div class="footer-contact">
+          <a href="https://ig.me/m/psk.emelgonul" target="_blank"
+            rel="noopener noreferrer">Instagram’dan mesaj gönderin</a>
+          <a href="https://www.instagram.com/psk.emelgonul/" target="_blank"
+            rel="noopener noreferrer">@psk.emelgonul</a>
+          <a href="gizlilik.html">Gizlilik ve KVKK</a>
         </div>
       </div>
-
-      <div class="footer-contact">
-        <h3>İletişim</h3>
-        <p>İstanbul merkezli online görüşmeler</p>
-        <p>
-          <a
-            href="https://ig.me/m/psk.emelgonul"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Instagram · @psk.emelgonul</a>
-        </p>
-        <p>
-          <a class="text-link" href="#randevu">
-            Bilgi ve randevu
-            <svg class="icon" aria-hidden="true">
-              <use href="#arrow" />
-            </svg>
-          </a>
-        </p>
+      <div class="wrap footer-bottom">
+        <p>© <span data-year>2026</span> Emel Gönül</p>
+        <p>Acil durumlarda 112’yi arayın.</p>
       </div>
-    </div>
+    </footer>
 
-    <div class="footer-bottom">
-      <span>
-        © <span data-year>2026</span> Emel Gönül. Tüm hakları saklıdır. ·
-        <a href="gizlilik.html">Gizlilik ve KVKK</a>
-      </span>
+    <a class="sticky-cta" href="#randevu" tabindex="-1" aria-hidden="true">Randevu al</a>
 
-      <button
-        class="motion-toggle"
-        type="button"
-        aria-pressed="false"
-      >
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h5"
-          />
-        </svg>
-        <span>Hareketi azalt</span>
-      </button>
-    </div>
-  </div>
-</footer>
-
-<a class="sticky-cta" href="#randevu" aria-hidden="true" tabindex="-1">
-  Randevu talebi
-  <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-</a>
-
-    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js" defer></script>
-<script src="script.js?v=20261208-bdtact1" defer></script>
+    <script src="script.js?v=20261208-v2" defer></script>
   </body>
 </html>
