@@ -26,13 +26,17 @@
       lenis = null;
     }
     if (!reduceMotion.matches && typeof window.Lenis === "function") {
+      // Yumuşak ama gecikmesiz: lerp 0.1 tekerlek hareketini ~0.4 sn içinde
+      // tamamlar; tekerlek çarpanı 0.9 her tıkta daha kısa, sakin adımlar verir.
+      // Dokunmatik ekranlarda tarayıcının kendi kaydırması kullanılır.
       lenis = new window.Lenis({
         autoRaf: true,
-        lerp: 0.09,
+        lerp: 0.1,
         smoothWheel: true,
+        wheelMultiplier: 0.9,
         syncTouch: false,
-        wheelMultiplier: 1,
         anchors: false,
+        overscroll: true,
         prevent: (el) => Boolean(el.closest(".nav.is-open")),
       });
       if (document.body.classList.contains("menu-open")) lenis.stop();
@@ -51,7 +55,12 @@
       if (!target || !lenis) return;
       event.preventDefault();
       const offset = -(header?.offsetHeight || 0) - 12;
-      lenis.scrollTo(target, { offset, duration: 0.95 });
+      lenis.scrollTo(target, {
+        offset,
+        duration: 1.1,
+        // Yavaş başlayıp yavaş biten yumuşak geçiş
+        easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+      });
       history.replaceState(null, "", link.getAttribute("href"));
     });
   });
