@@ -16,6 +16,7 @@
       content="index,follow,max-image-preview:large"
     />
 
+    <meta name="author" content="Emel Gönül" />
     <link rel="canonical" href="https://emelgonul.com/" />
     <meta name="theme-color" content="#26483c" />
 
@@ -33,13 +34,14 @@
     <meta property="og:url" content="https://emelgonul.com/" />
     <meta
       property="og:image"
-      content="https://emelgonul.com/assets/emel-gonul.jpg"
+      content="https://emelgonul.com/assets/og-image.jpg"
     />
-    <meta property="og:image:width" content="1023" />
-    <meta property="og:image:height" content="1537" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Psikolog Emel Gönül" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="Emel Gönül | İstanbul Online Psikolog"
@@ -50,7 +52,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://emelgonul.com/assets/emel-gonul.jpg"
+      content="https://emelgonul.com/assets/og-image.jpg"
     />
     <meta name="twitter:image:alt" content="Psikolog Emel Gönül" />
 
@@ -60,6 +62,8 @@
   sizes="96x96"
   href="assets/favicon-emel.png?v=20261103-logo1"
 />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,7 +82,10 @@
             "@id": "https://emelgonul.com/#website",
             "url": "https://emelgonul.com/",
             "name": "Psikolog Emel Gönül",
-            "inLanguage": "tr-TR"
+            "inLanguage": "tr-TR",
+            "publisher": {
+              "@id": "https://emelgonul.com/#emel-gonul"
+            }
           },
           {
             "@type": "Person",
@@ -86,14 +93,94 @@
             "name": "Emel Gönül",
             "jobTitle": "Psikolog",
             "url": "https://emelgonul.com/",
+            "image": "https://emelgonul.com/assets/emel-gonul.jpg",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "İstanbul Üniversitesi"
+            },
+            "knowsAbout": [
+              "Bilişsel Davranışçı Terapi",
+              "Kabul ve Adanmışlık Terapisi",
+              "Kaygı ve stres",
+              "Sınav kaygısı",
+              "Performans kaygısı",
+              "İlişkiler ve sınırlar",
+              "Genç yetişkinlik",
+              "Yaşam değişimleri"
+            ],
             "workLocation": {
               "@type": "Place",
               "name": "İstanbul"
             },
-            "image": "https://emelgonul.com/assets/emel-gonul.jpg",
+            "worksFor": {
+              "@id": "https://emelgonul.com/#service"
+            },
             "sameAs": [
               "https://www.instagram.com/psk.emelgonul/"
             ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://emelgonul.com/#service",
+            "name": "Psikolog Emel Gönül · Online Psikolojik Danışmanlık",
+            "url": "https://emelgonul.com/",
+            "image": "https://emelgonul.com/assets/og-image.jpg",
+            "logo": "https://emelgonul.com/assets/icon-512.png",
+            "description": "İstanbul merkezli online bireysel psikolojik danışmanlık: kaygı ve stres, sınav ve performans kaygısı, kendilik ve ilişkiler, genç yetişkinlik ve yaşam değişimleri.",
+            "founder": {
+              "@id": "https://emelgonul.com/#emel-gonul"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "İstanbul",
+              "addressCountry": "TR"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Türkiye"
+            },
+            "availableLanguage": "tr",
+            "sameAs": [
+              "https://www.instagram.com/psk.emelgonul/"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Çalışma alanları",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Kaygı ve stres",
+                    "serviceType": "Online psikolojik danışmanlık"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Sınav ve performans kaygısı",
+                    "serviceType": "Online psikolojik danışmanlık"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Kendilik, ilişkiler ve sınırlar",
+                    "serviceType": "Online psikolojik danışmanlık"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Genç yetişkinlik ve yaşam değişimleri",
+                    "serviceType": "Online psikolojik danışmanlık"
+                  }
+                }
+              ]
+            }
           },
           {
             "@type": "WebPage",
@@ -106,7 +193,67 @@
             "about": {
               "@id": "https://emelgonul.com/#emel-gonul"
             },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://emelgonul.com/assets/og-image.jpg",
+              "width": 1200,
+              "height": 630
+            },
             "inLanguage": "tr-TR"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://emelgonul.com/#sorular",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Nereden başlayacağımı bilmiyorsam?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yaşadıklarınıza bir isim koymanız ya da önceden hazırlık yapmanız gerekmez. Sizi destek aramaya yöneltenlerden başlayabilir, deneyimlerinizi birlikte anlamlandırabiliriz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Online görüşme için nasıl bir ortam hazırlayabilirim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "İnternet bağlantısı, kamera ve mikrofonu olan bir cihaz ile kendinizi rahatça ifade edebileceğiniz, mahremiyetinizi koruyabileceğiniz bir ortam hazırlamanız yardımcı olur. Bağlantı bilgileri görüşme öncesinde paylaşılır. Online görüşmenin ihtiyaçlarınıza uygunluğunu ayrıca değerlendiririz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Görüşmelerin süresi, sıklığı ve ücretini nasıl öğrenebilirim?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Süre ve ücret bilgisi için görüşme öncesinde iletişime geçebilirsiniz. Görüşme sıklığını ihtiyaçlarınız doğrultusunda birlikte değerlendiririz. Sürecin uzunluğu kişiye ve ihtiyaçlarına göre değişebilir."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Paylaştıklarımın gizliliği nasıl ele alınır?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Gizliliğin kapsamını, sınırlarını ve online görüşmelerde dikkat edeceğimiz noktaları ilk görüşmede birlikte ele alırız. Bu konudaki sorularınızı başlangıçta paylaşabilirsiniz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Görüşmelerin odağını nasıl belirleriz?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yaşadıklarınızın, ihtiyaçlarınızın ve sizin için önemli olanların üzerinde birlikte dururuz. Sürecin odağını karşılıklı değerlendirmelerimizle belirler; zaman içinde değişen ihtiyaçlarınıza da yer açarız."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "İlk görüşmede her şeyi paylaşmam gerekir mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bütün yaşam öykünüzü tek seferde aktarmanız gerekmez. Hazır olduğunuz yerden başlayabilir, henüz paylaşmak istemediğiniz konular için zamana ihtiyaç duyduğunuzu belirtebilirsiniz."
+                }
+              }
+            ]
           }
         ]
       }
@@ -116,7 +263,7 @@
       rel="stylesheet"
       href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
     />
-    <link rel="stylesheet" href="style.css?v=20261103-logo1" />
+    <link rel="stylesheet" href="style.css?v=20261208-seo1" />
   </head>
   <body>
     <a class="skip" href="#main">İçeriğe geç</a>
@@ -224,9 +371,7 @@
     </header>
     <main id="main">
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="ambient" aria-hidden="true">
-      <canvas id="calm-shader"></canvas>
-    </div>
+    <div class="ambient" aria-hidden="true"></div>
 
     <div class="container hero-inner">
       <div class="hero-copy">
