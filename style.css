@@ -2540,6 +2540,8 @@ body::before {
   .faq {
     position: relative;
     isolation: isolate;
+    /* Işıma kenardan taşmasın, yatay kaydırma çubuğu açılmasın */
+    overflow-x: clip;
   }
 
   .areas::before,
