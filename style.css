@@ -2835,16 +2835,15 @@ body::before {
   right: 24px;
   bottom: 24px;
   width: 280px;
-  /* Kutu yok: yalnızca logo. Hafif açık hale, fotoğraf üzerinde de okunsun diye. */
-  filter: drop-shadow(0 0 6px rgba(250, 251, 248, 0.9));
+  /* Kutu ve gölge yok: sayfaya işlenmiş gibi duran silik gri yazı */
   opacity: 0;
-  transform: translateY(12px) scale(0.98);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(8px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
   pointer-events: none;
 }
 
 .gx-tag.is-on {
-  opacity: 1;
+  opacity: 0.45;
   transform: none;
 }
 
