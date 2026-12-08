@@ -348,7 +348,7 @@
 
       width = w;
       height = h;
-      size = width <= 600 ? 280 : 390;
+      size = width <= 600 ? 280 : width >= 2200 ? 500 : width >= 1680 ? 440 : 390;
 
       const pad = size * .15;
 

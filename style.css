@@ -1112,3 +1112,320 @@ html.lenis {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------
+   Derinlik: sabit, çok hafif ışık zemini
+   Sol altta karahindibanın arkasında çayır yeşili bir ışıma,
+   sağ üstte soluk bir sabah güneşi. Yalnızca görsel; içerik değişmez.
+   ------------------------------------------------------------ */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 36vmax at 0% 100%, rgba(203, 221, 207, 0.75), transparent 70%),
+    radial-gradient(38vmax 30vmax at 100% 0%, rgba(238, 200, 90, 0.13), transparent 70%),
+    radial-gradient(30vmax 30vmax at 100% 70%, rgba(214, 229, 226, 0.55), transparent 70%),
+    var(--seed);
+}
+
+body {
+  background: transparent;
+}
+
+.header {
+  background: rgba(250, 251, 248, 0.82);
+}
+
+/* Bölümler: daha belirgin, kenarlardan içeri çekilmiş yumuşak paneller */
+
+.about,
+.process,
+.contact {
+  background: rgba(225, 235, 228, 0.78);
+}
+
+@media (min-width: 1100px) {
+  .about,
+  .process,
+  .contact {
+    margin-inline: clamp(16px, 2.2vw, 56px);
+    border-radius: clamp(24px, 2.4vw, 48px);
+  }
+
+  .about,
+  .process {
+    margin-block: clamp(8px, 1vw, 20px);
+  }
+}
+
+/* ------------------------------------------------------------
+   Geniş ekranlar: içerik ve yazılar ekranla birlikte büyür
+   ------------------------------------------------------------ */
+
+@media (min-width: 1680px) {
+  :root {
+    --wrap: 1320px;
+    --radius: 22px;
+  }
+
+  body {
+    font-size: 19px;
+  }
+
+  h1 {
+    font-size: 66px;
+  }
+
+  h2 {
+    font-size: 46px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  .header-inner {
+    min-height: 84px;
+  }
+
+  .brand-logo {
+    width: 58px;
+  }
+
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .brand-sub,
+  .nav a:not(.btn) {
+    font-size: 17px;
+  }
+
+  .btn {
+    min-height: 56px;
+    padding: 0 32px;
+    font-size: 18px;
+  }
+
+  .btn-small {
+    min-height: 46px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+
+  .hero-name {
+    font-size: 19px;
+  }
+
+  .hero-lead {
+    font-size: 23px;
+  }
+
+  .hero-note,
+  .area-examples,
+  .contact-alt,
+  .footer-about,
+  .footer-nav,
+  .footer-contact {
+    font-size: 17px;
+  }
+
+  .hero-photo {
+    width: 500px;
+  }
+
+  .facts dt,
+  .credentials dt {
+    font-size: 16px;
+  }
+
+  .facts dd {
+    font-size: 21px;
+  }
+
+  .about-quote {
+    font-size: 29px;
+  }
+
+  .method abbr {
+    font-size: 58px;
+  }
+
+  .method h3 span {
+    font-size: 18px;
+  }
+
+  .example-thought {
+    font-size: 38px;
+  }
+
+  .example-grid h3 {
+    font-size: 22px;
+  }
+
+  .steps h3 {
+    font-size: 23px;
+  }
+
+  .faq-list summary {
+    font-size: 20px;
+  }
+
+  .contact-box-title {
+    font-size: 24px;
+  }
+
+  .crisis {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --wrap: 1500px;
+    --section: 150px;
+  }
+
+  body {
+    font-size: 21px;
+  }
+
+  h1 {
+    font-size: 76px;
+  }
+
+  h2 {
+    font-size: 52px;
+  }
+
+  h3 {
+    font-size: 27px;
+  }
+
+  .header-inner {
+    min-height: 92px;
+  }
+
+  .brand-logo {
+    width: 64px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+
+  .brand-sub,
+  .nav a:not(.btn) {
+    font-size: 18px;
+  }
+
+  .nav {
+    gap: 36px;
+  }
+
+  .btn {
+    min-height: 60px;
+    padding: 0 36px;
+    font-size: 19px;
+  }
+
+  .btn-small {
+    min-height: 50px;
+    font-size: 17px;
+  }
+
+  .hero-name {
+    font-size: 21px;
+  }
+
+  .hero-lead {
+    font-size: 25px;
+  }
+
+  .hero-note,
+  .area-examples,
+  .contact-alt,
+  .footer-about,
+  .footer-nav,
+  .footer-contact {
+    font-size: 18px;
+  }
+
+  .hero-photo {
+    width: 580px;
+  }
+
+  .hero-photo figcaption {
+    padding: 16px 24px;
+    font-size: 17px;
+  }
+
+  .hero-photo figcaption strong {
+    font-size: 21px;
+  }
+
+  .facts dt,
+  .credentials dt {
+    font-size: 17px;
+  }
+
+  .facts dd {
+    font-size: 23px;
+  }
+
+  .about-quote {
+    font-size: 32px;
+  }
+
+  .method abbr {
+    font-size: 64px;
+  }
+
+  .method h3 span {
+    font-size: 19px;
+  }
+
+  .example-thought {
+    font-size: 42px;
+  }
+
+  .example-grid h3 {
+    font-size: 24px;
+  }
+
+  .steps li {
+    padding-left: 72px;
+  }
+
+  .steps li::before {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .steps li:not(:last-child)::after {
+    left: 23px;
+    top: 50px;
+  }
+
+  .steps h3 {
+    font-size: 25px;
+  }
+
+  .faq-list summary {
+    font-size: 22px;
+  }
+
+  .contact-box-title {
+    font-size: 26px;
+  }
+
+  .crisis,
+  .footer-bottom {
+    font-size: 16px;
+  }
+}
