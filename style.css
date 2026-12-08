@@ -1904,12 +1904,12 @@ body::before {
 
 .cy-arc {
   fill: none;
-  stroke: #9bb3a3;
+  stroke: #6f8b79;
   stroke-width: 2;
 }
 
 .cy-headp {
-  fill: #9bb3a3;
+  fill: #6f8b79;
 }
 
 .cy-node rect {
@@ -1978,8 +1978,8 @@ body::before {
   top: 50%;
   width: 12px;
   height: 12px;
-  border-top: 2px solid #9bb3a3;
-  border-right: 2px solid #9bb3a3;
+  border-top: 2px solid #6f8b79;
+  border-right: 2px solid #6f8b79;
   transform: translateY(-50%) rotate(45deg);
 }
 
@@ -2851,4 +2851,19 @@ body::before {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* İkincil düğme (WhatsApp için hazır) */
+.btn-secondary {
+  background: transparent;
+  color: var(--pine);
+  border: 1.5px solid var(--pine);
+}
+
+.btn-secondary:hover {
+  background: var(--meadow);
+}
+
+.contact-box .btn-secondary {
+  margin-top: 12px;
 }

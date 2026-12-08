@@ -68,6 +68,10 @@
     <link rel="preload" href="/assets/fonts/gelasio.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="/assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin />
 
+    <!-- YAPILANDIRILMIŞ VERİ: numara ve e-posta gelince "ProfessionalService" ve "Person"
+         düğümlerine şu alanlar eklenecek:
+         "telephone": "+90XXXXXXXXXX", "email": "EPOSTA@ORNEK.COM"
+         ve "contactPoint": {"@type": "ContactPoint", "contactType": "randevu", "telephone": "+90XXXXXXXXXX", "availableLanguage": "tr"} -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -831,6 +835,15 @@
               target="_blank" rel="noopener noreferrer">
               Randevu için mesaj gönderin
             </a>
+            <!-- İLETİŞİM (hazır, numara ve e-posta gelince açılacak)
+                 XXXXXXXXXX: başında 0 olmadan 10 haneli numara (örn. 5321234567)
+            <a class="btn btn-secondary btn-block contact-wa" href="https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20randevu%20almak%20istiyorum.%0AAd%C4%B1m%3A%20%0AUygun%20oldu%C4%9Fum%20g%C3%BCn%20ve%20saatler%3A%20"
+              target="_blank" rel="noopener noreferrer">WhatsApp’tan yazın</a>
+            <p class="contact-alt">
+              Telefon: <a class="link" href="tel:+90XXXXXXXXXX">0XXX XXX XX XX</a><br />
+              E-posta: <a class="link" href="mailto:EPOSTA@ORNEK.COM">EPOSTA@ORNEK.COM</a>
+            </p>
+            -->
             <p class="contact-alt">
               Instagram:
               <a class="link" href="https://www.instagram.com/psk.emelgonul/"
@@ -878,6 +891,11 @@
           <a href="https://www.instagram.com/psk.emelgonul/" target="_blank"
             rel="noopener noreferrer">@psk.emelgonul</a>
           <a href="gizlilik.html">Gizlilik ve KVKK</a>
+          <!-- İLETİŞİM (hazır)
+          <a href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="tel:+90XXXXXXXXXX">0XXX XXX XX XX</a>
+          <a href="mailto:EPOSTA@ORNEK.COM">EPOSTA@ORNEK.COM</a>
+          -->
         </div>
 
         <nav class="footer-nav" aria-label="Yazılar">

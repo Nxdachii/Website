@@ -47,23 +47,62 @@
   reduceMotion.addEventListener("change", syncSmoothScroll);
 
   // Sayfa içi bağlantılar: üst menünün yüksekliğini hesaba katarak kaydır.
+  // Adres çubuğuna #bölüm eklenmez; adres her zaman temiz kalır.
+  // (Google adresteki # sonrasını zaten dikkate almaz; SEO'ya etkisi yoktur.)
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function jumpTo(target, smooth = true) {
+    // Mobil menü açıksa önce kapat; açıkken kaydırma durdurulmuş olur.
+    if (nav?.classList.contains("is-open")) setMenu(false);
+    // Hedefi kendimiz hesaplıyoruz: üst menü + 12px boşluk.
+    const top = Math.max(
+      0,
+      target.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 0) - 12
+    );
+    if (lenis && smooth) {
+      lenis.scrollTo(top, { duration: 1.1, easing: ease, force: true });
+    } else if (lenis) {
+      lenis.scrollTo(top, { immediate: true });
+    } else {
+      window.scrollTo({
+        top,
+        behavior: smooth && !reduceMotion.matches ? "smooth" : "auto",
+      });
+    }
+    // Klavye kullananlar için odağı da bölüme taşı
+    const focusEl = target.matches("h1, h2, main")
+      ? target
+      : target.querySelector("h1, h2") || target;
+    if (!focusEl.hasAttribute("tabindex")) focusEl.setAttribute("tabindex", "-1");
+    focusEl.focus({ preventScroll: true });
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey ||
           event.shiftKey || event.altKey) return;
-      const target = document.querySelector(link.getAttribute("href"));
-      if (!target || !lenis) return;
+      const id = link.getAttribute("href").slice(1);
+      const target = id && document.getElementById(id);
+      if (!target) return;
       event.preventDefault();
-      const offset = -(header?.offsetHeight || 0) - 12;
-      lenis.scrollTo(target, {
-        offset,
-        duration: 1.1,
-        // Yavaş başlayıp yavaş biten yumuşak geçiş
-        easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-      });
-      history.replaceState(null, "", link.getAttribute("href"));
+      jumpTo(target);
     });
   });
+
+  addEventListener("hashchange", () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (target) jumpTo(target);
+  });
+
+  // Başka sayfadan /#bölüm ile gelindiyse: bölüme git, sonra adresi temizle.
+  if (location.hash) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (target) {
+      addEventListener("load", () => jumpTo(target, false), { once: true });
+    }
+  }
 
   toggle?.addEventListener("click", () =>
     setMenu(!nav.classList.contains("is-open"))
