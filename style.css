@@ -1515,11 +1515,6 @@ body::before {
   color: var(--leaf);
 }
 
-.article-meta {
-  margin-top: 18px;
-  font-size: 15px;
-  color: var(--leaf);
-}
 
 .article-grid {
   display: grid;
