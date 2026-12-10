@@ -2893,3 +2893,43 @@ body::before {
     font-size: 15px;
   }
 }
+
+/* ------------------------------------------------------------
+   Öne çıkan kutular (örnek, değerlendirme listesi, metafor):
+   koyu yeşil yerine açık sis tonu
+   ------------------------------------------------------------ */
+:root {
+  --feature-bg: linear-gradient(135deg, #e6eff1, #eef3ea);
+}
+/* Öne çıkan kutular: koyu yeşil yerine açık ton */
+.example,
+.selfcheck,
+.callout-quote {
+  background: var(--feature-bg);
+  color: var(--pine);
+  border: 1px solid rgba(30, 59, 51, 0.08);
+}
+.example-label,
+.article-body .callout-quote .callout-label,
+.article-body .selfcheck-count {
+  color: #7a5c0f;
+}
+.example-grid {
+  border-top-color: rgba(30, 59, 51, 0.14);
+}
+.example-grid p {
+  color: var(--leaf);
+}
+.selfcheck label:hover {
+  background: rgba(30, 59, 51, 0.05);
+}
+.selfcheck input {
+  accent-color: var(--pine);
+}
+.selfcheck-result {
+  background: var(--seed);
+  border: 1px solid rgba(30, 59, 51, 0.08);
+}
+.article-body .selfcheck-note {
+  color: var(--leaf);
+}
