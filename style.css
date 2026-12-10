@@ -2867,3 +2867,29 @@ body::before {
 .contact-box .btn-secondary {
   margin-top: 12px;
 }
+
+/* WhatsApp yalnızca mesaj notu ve ara randevu kutusu eylemleri */
+.contact-note {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--leaf);
+  text-align: center;
+}
+
+.article-cta .btn-secondary {
+  margin-top: 10px;
+}
+
+.inline-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+@media (min-width: 1680px) {
+  .contact-note {
+    font-size: 15px;
+  }
+}
