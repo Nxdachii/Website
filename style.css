@@ -2896,40 +2896,53 @@ body::before {
 
 /* ------------------------------------------------------------
    Öne çıkan kutular (örnek, değerlendirme listesi, metafor):
-   koyu yeşil yerine açık sis tonu
+   eski koyu yeşilin açılmış hali, beyaz yazı
    ------------------------------------------------------------ */
 :root {
-  --feature-bg: linear-gradient(135deg, #e6eff1, #eef3ea);
+  --feature-bg: #46705f;
+  --feature-label: #fbedc4;
 }
-/* Öne çıkan kutular: koyu yeşil yerine açık ton */
+
 .example,
 .selfcheck,
 .callout-quote {
   background: var(--feature-bg);
-  color: var(--pine);
-  border: 1px solid rgba(30, 59, 51, 0.08);
+  color: var(--seed);
+  border: 0;
 }
+
 .example-label,
 .article-body .callout-quote .callout-label,
 .article-body .selfcheck-count {
-  color: #7a5c0f;
+  color: var(--feature-label);
 }
+
 .example-grid {
-  border-top-color: rgba(30, 59, 51, 0.14);
+  border-top-color: rgba(250, 251, 248, 0.22);
 }
+
 .example-grid p {
-  color: var(--leaf);
+  color: rgba(250, 251, 248, 0.9);
 }
-.selfcheck label:hover {
-  background: rgba(30, 59, 51, 0.05);
-}
+
 .selfcheck input {
-  accent-color: var(--pine);
+  accent-color: var(--bloom);
 }
+
+.selfcheck label:hover {
+  background: rgba(250, 251, 248, 0.08);
+}
+
+/* Sonuç kutusu zeminden biraz koyu: yazılar rahat okunsun */
 .selfcheck-result {
-  background: var(--seed);
-  border: 1px solid rgba(30, 59, 51, 0.08);
+  background: rgba(20, 40, 34, 0.28);
+  border: 0;
 }
+
+.article-body .selfcheck-msg {
+  color: var(--seed);
+}
+
 .article-body .selfcheck-note {
-  color: var(--leaf);
+  color: rgba(250, 251, 248, 0.9);
 }
