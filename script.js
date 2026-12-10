@@ -51,7 +51,7 @@
   // (Google adresteki # sonrasını zaten dikkate almaz; SEO'ya etkisi yoktur.)
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  function jumpTo(target, smooth = true) {
+  function jumpTo(target, smooth = true, moveFocus = false) {
     // Mobil menü açıksa önce kapat; açıkken kaydırma durdurulmuş olur.
     if (nav?.classList.contains("is-open")) setMenu(false);
     // Hedefi kendimiz hesaplıyoruz: üst menü + 12px boşluk.
@@ -69,7 +69,8 @@
         behavior: smooth && !reduceMotion.matches ? "smooth" : "auto",
       });
     }
-    // Klavye kullananlar için odağı da bölüme taşı
+    // Yalnızca klavyeyle gezenler için odağı bölüme taşı (fareyle tıklayınca değil)
+    if (!moveFocus) return;
     const focusEl = target.matches("h1, h2, main")
       ? target
       : target.querySelector("h1, h2") || target;
@@ -85,7 +86,8 @@
       const target = id && document.getElementById(id);
       if (!target) return;
       event.preventDefault();
-      jumpTo(target);
+      // event.detail 0 ise bağlantı klavyeyle (Enter) açılmıştır
+      jumpTo(target, true, event.detail === 0);
     });
   });
 

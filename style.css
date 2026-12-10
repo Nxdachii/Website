@@ -2946,3 +2946,11 @@ body::before {
 .article-body .selfcheck-note {
   color: rgba(250, 251, 248, 0.9);
 }
+
+/* Bölüme geçişte odaklanan başlıklarda çerçeve gösterilmez */
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus,
+main:focus {
+  outline: none;
+}
