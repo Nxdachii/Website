@@ -161,7 +161,7 @@
   // Mobil sabit randevu butonu: girişten sonra görünür,
   // randevu bölümü ve alt bilgi ekrandayken gizlenir.
   const sticky = document.querySelector(".sticky-cta");
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".intro-head") || document.querySelector(".hero");
   if (!sticky) return;
 
   let pastHero = false;
@@ -787,56 +787,46 @@
     inputs.forEach((i) => i.addEventListener("change", update));
   });
 
-  // Bir dakikalık nefes egzersizi: 4 sn al, 6 sn ver, 6 tur.
+  // Kısa nefes arası: 4 sn al, 6 sn ver, 4 tur.
   document.querySelectorAll(".breath").forEach((box) => {
     const button = box.querySelector("[data-breath-toggle]");
     const status = box.querySelector("[data-breath-status]");
-    const ROUNDS = 6;
+    const label = button.textContent;
+    const idle = status.textContent;
+    const ROUNDS = 4;
     let timer = null;
-    let tick = null;
     let round = 0;
-
-    function countdown(label, seconds) {
-      let left = seconds;
-      status.textContent = `${label} · ${left}`;
-      clearInterval(tick);
-      tick = setInterval(() => {
-        left -= 1;
-        if (left > 0) status.textContent = `${label} · ${left}`;
-      }, 1000);
-    }
 
     function inhale() {
       round += 1;
       box.classList.remove("is-out");
       box.classList.add("is-in");
-      countdown(`Nefes alın (${round}/${ROUNDS})`, 4);
+      status.textContent = `Nefes al · ${round}/${ROUNDS}`;
       timer = setTimeout(exhale, 4000);
     }
 
     function exhale() {
       box.classList.remove("is-in");
       box.classList.add("is-out");
-      countdown("Yavaşça verin", 6);
+      status.textContent = `Nefes ver · ${round}/${ROUNDS}`;
       timer = setTimeout(() => {
         if (round < ROUNDS) inhale();
-        else stop("Tamamlandı. Bedeninizde neyin değiştiğini fark edin.");
+        else stop("Dört tur tamamlandı.");
       }, 6000);
     }
 
     function stop(text) {
       clearTimeout(timer);
-      clearInterval(tick);
       timer = null;
       round = 0;
       box.classList.remove("is-in", "is-out");
       status.textContent = text;
-      button.textContent = "Yeniden başlat";
+      button.textContent = label;
     }
 
     button.addEventListener("click", () => {
       if (timer) {
-        stop("Durduruldu. İstediğiniz zaman yeniden başlayabilirsiniz.");
+        stop(idle);
       } else {
         button.textContent = "Durdur";
         inhale();

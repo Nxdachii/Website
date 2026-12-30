@@ -2949,3 +2949,111 @@ main[tabindex="-1"]:focus,
 main:focus {
   outline: none;
 }
+
+/* ------------------------------------------------------------
+   Tanışalım: ana sayfanın ilk bölümü
+   ------------------------------------------------------------ */
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-areas: "head side" "text side";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(40px, 6vw, 96px);
+}
+
+.intro-head { grid-area: head; }
+
+.intro-title {
+  font-size: clamp(38px, 4.4vw, 58px);
+  line-height: 1.12;
+}
+
+.intro-text {
+  grid-area: text;
+  margin-top: 28px;
+}
+
+.intro-text p { max-width: 38em; }
+
+.intro-text p + p { margin-top: 20px; }
+
+.intro-text p:last-child {
+  font-family: var(--serif);
+  font-size: 1.25em;
+}
+
+.intro-side { grid-area: side; }
+
+.intro-side .hero-photo { margin-left: auto; }
+
+.intro-side .about-quote {
+  width: min(100%, 440px);
+  margin: 40px 0 0 auto;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.welcome .hero-lead { margin-top: 0; }
+
+.hero.intro { padding-bottom: clamp(24px, 3vw, 48px); }
+
+.welcome { padding-block: clamp(48px, 6vw, 88px) 0; }
+
+.method h3.method-title {
+  display: block;
+  font-size: clamp(24px, 2.1vw, 30px);
+  line-height: 1.25;
+}
+
+.sessions {
+  margin-top: clamp(40px, 5vw, 64px);
+  max-width: 46em;
+}
+
+.sessions p { margin-top: 12px; }
+
+.article-body .article-source {
+  font-size: 0.86em;
+  color: var(--leaf);
+}
+
+@media (min-width: 881px) {
+  /* Fotoğraf ve alıntı, metin okunurken yanda kalır */
+  .hero.intro { overflow: clip; }
+  .intro-side {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 880px) {
+  .intro-grid,
+  .welcome-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-grid {
+    grid-template-areas: "head" "side" "text";
+    grid-template-rows: none;
+  }
+
+  .intro-side { margin-top: 28px; }
+
+  .intro-side .hero-photo { margin-inline: auto; }
+
+  .intro-side .about-quote {
+    width: 100%;
+    margin: 32px 0 0;
+  }
+}
+
+@media (min-width: 1680px) {
+  .intro-title { font-size: 66px; }
+  .intro-side .about-quote { width: 500px; }
+}
