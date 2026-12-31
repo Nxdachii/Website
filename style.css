@@ -2882,18 +2882,19 @@ body::before {
 
 /* ------------------------------------------------------------
    Öne çıkan kutular (örnek, değerlendirme listesi, metafor):
-   eski koyu yeşilin açılmış hali, beyaz yazı
+   açık adaçayı zemin, koyu yazı
    ------------------------------------------------------------ */
 :root {
-  --feature-bg: #46705f;
-  --feature-label: #fbedc4;
+  --feature-bg: #d3e3db;
+  --feature-label: #3f6a5b;
+  --feature-text: #3a5348;
 }
 
 .example,
 .selfcheck,
 .callout-quote {
   background: var(--feature-bg);
-  color: var(--seed);
+  color: var(--pine);
   border: 0;
 }
 
@@ -2903,34 +2904,47 @@ body::before {
   color: var(--feature-label);
 }
 
+.article-body .callout-quote p {
+  color: var(--pine);
+}
+
 .example-grid {
-  border-top-color: rgba(250, 251, 248, 0.22);
+  border-top-color: rgba(30, 59, 51, 0.16);
+}
+
+.example-grid h3,
+.article-body .selfcheck-title {
+  color: var(--pine);
 }
 
 .example-grid p {
-  color: rgba(250, 251, 248, 0.9);
+  color: var(--feature-text);
+}
+
+.selfcheck label {
+  color: var(--pine);
 }
 
 .selfcheck input {
-  accent-color: var(--bloom);
+  accent-color: #4b7c6d;
 }
 
 .selfcheck label:hover {
-  background: rgba(250, 251, 248, 0.08);
+  background: rgba(250, 251, 248, 0.45);
 }
 
-/* Sonuç kutusu zeminden biraz koyu: yazılar rahat okunsun */
+/* Sonuç kutusu zeminden açık: yazılar rahat okunsun */
 .selfcheck-result {
-  background: rgba(20, 40, 34, 0.28);
+  background: rgba(250, 251, 248, 0.72);
   border: 0;
 }
 
 .article-body .selfcheck-msg {
-  color: var(--seed);
+  color: var(--pine);
 }
 
 .article-body .selfcheck-note {
-  color: rgba(250, 251, 248, 0.9);
+  color: var(--feature-text);
 }
 
 /* Bölüme geçişte odaklanan başlıklarda çerçeve gösterilmez */
