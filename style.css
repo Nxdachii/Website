@@ -859,20 +859,10 @@ html.lenis {
   position: absolute;
   top: 0;
   left: 0;
-  pointer-events: none;
-  contain: layout style paint;
-}
-
-#eg-breeze .eg-pigment {
-  position: absolute;
-  inset: 0;
-}
-
-#eg-breeze .eg-pigment img {
-  position: absolute;
   display: block;
   max-width: none;
-  opacity: 0.72;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 /* Mobil sabit randevu butonu */
@@ -2953,14 +2943,40 @@ main:focus {
 /* Ana sayfa: açılıştan sonra Tanışalım */
 #ust.hero { padding-bottom: clamp(48px, 5vw, 80px); }
 
-@media (max-width: 880px) {
-  .about-side { order: 0; }
-}
+.about-head h2 { margin: 0; }
 
-/* Tanışalım metninin kapanış cümlesi */
-.about-text p:last-child {
+.about-body p + p { margin-top: 20px; }
+
+/* Kapanış cümlesi */
+.about-body p:last-child {
   font-family: var(--serif);
   font-size: 1.25em;
+}
+
+@media (min-width: 881px) {
+  /* Üstte başlık ve alıntı yan yana, altta metin iki sütun: boş alan kalmaz */
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "head quote" "body body";
+    gap: clamp(36px, 4vw, 60px) clamp(40px, 5vw, 80px);
+    align-items: end;
+  }
+
+  .about-side { grid-area: quote; position: static; }
+  .about-head { grid-area: head; }
+
+  .about-body {
+    grid-area: body;
+    columns: 2;
+    column-gap: clamp(40px, 5vw, 80px);
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+@media (max-width: 880px) {
+  .about-side { order: 0; }
+  .about-grid { gap: 32px; }
 }
 
 .method h3.method-title {

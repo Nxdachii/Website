@@ -161,7 +161,7 @@
   // Mobil sabit randevu butonu: girişten sonra görünür,
   // randevu bölümü ve alt bilgi ekrandayken gizlenir.
   const sticky = document.querySelector(".sticky-cta");
-  const hero = document.querySelector(".intro-head") || document.querySelector(".hero");
+  const hero = document.querySelector(".hero");
   if (!sticky) return;
 
   let pastHero = false;
@@ -209,12 +209,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const TAU = Math.PI * 2;
 
-  const files = [
-    "dandelion",
-    "dandelion-light",
-    "dandelion-seed",
-    "dandelion-seed-light",
-  ];
+  const files = ["dandelion", "dandelion-seed"];
 
   const sources = files.map(name =>
     new URL(`/assets/${name}.webp`, location.origin).href
@@ -240,8 +235,6 @@
   field.setAttribute("aria-hidden", "true");
   document.body.append(field);
 
-  // Renk değişimi için koyu bölüm yok; çiçek ve tohumlar hep koyu tonda.
-  const section = null;
   const stem = { x: .26239699, y: .92155240 };
 
   const matrix = {
@@ -258,146 +251,36 @@
   let time = 0, frame = 0, last = 0, lastStep = 0;
   let nextSeed = 1.5, breeze = 0;
   let previousScroll = scrollY, dirty = true;
-  let top = Infinity, bottom = Infinity, fade = 1;
   let resizePending = true, bag = [], warmIndex = 0;
 
   const warmOffset = random(0, TAU);
 
-  function piece(first) {
-    const el = document.createElement("div");
+  // Her parça tek bir resimdir ve yalnızca transform ile opacity değişir.
+  // Böylece ekran kartında hazır katman olarak döner; kaydırırken her karede
+  // yeniden çizilmez (yeniden çizim, yüksek Hz ekranlarda fps'i yarıya indiriyordu).
+  function piece(index) {
+    const el = document.createElement("img");
     el.className = "eg-piece";
-
-    const layers = [0, 1].map(i => {
-      const layer = document.createElement("div");
-      layer.className = "eg-pigment";
-
-      const image = document.createElement("img");
-      image.src = sources[first + i];
-      image.alt = "";
-      image.draggable = false;
-
-      layer.append(image);
-      el.append(layer);
-
-      return { layer, image };
-    });
-
+    el.src = sources[index];
+    el.alt = "";
+    el.draggable = false;
     field.append(el);
-
-    return {
-      el,
-      layers,
-      mask: "",
-      x: 0,
-      y: 0,
-      box: 0,
-    };
+    return { el, x: 0, y: 0 };
   }
 
+  const PIGMENT = .72;
   const flower = piece(0);
 
-  function geometry(p, box, w, h, x, y, origin) {
-    p.box = box;
-    p.el.style.width = p.el.style.height = `${box}px`;
-
-    for (const { image } of p.layers) {
-      Object.assign(image.style, {
-        width: `${w}px`,
-        height: `${h}px`,
-        left: `${x}px`,
-        top: `${y}px`,
-        transformOrigin: origin,
-      });
-    }
+  function geometry(p, w, h, origin) {
+    p.el.style.width = `${w}px`;
+    p.el.style.height = `${h}px`;
+    p.el.style.transformOrigin = origin;
   }
-
-  function tint(p, y = p.y) {
-    const end = y + p.box;
-    let key;
-
-    if (end <= top || y >= bottom) {
-      key = "ink";
-    } else if (y >= top + fade && end <= bottom - fade) {
-      key = "light";
-    } else {
-      key = `${top - y},${bottom - y}`;
-    }
-
-    if (key === p.mask) return;
-    p.mask = key;
-
-    p.layers.forEach(({ layer }, i) => {
-      const single = key === "ink" || key === "light";
-
-      layer.style.display =
-        single && i !== (key === "light" ? 1 : 0)
-          ? "none"
-          : "block";
-
-      let mask = "none";
-
-      if (!single) {
-        const weight = value => {
-          const t = clamp(
-            Math.min(value - top, bottom - value) / fade,
-            0,
-            1
-          );
-
-          return t * t * (3 - 2 * t);
-        };
-
-        const stops = [
-          ...new Set(
-            [y, end, top, top + fade, bottom - fade, bottom]
-              .filter(v => v >= y && v <= end)
-          ),
-        ].sort((a, b) => a - b);
-
-        mask = `linear-gradient(to bottom,${stops.map(v => {
-          const alpha = weight(v);
-          return (
-            `rgba(0,0,0,${i ? alpha : 1 - alpha}) ` +
-            `${v - y}px`
-          );
-        }).join(",")})`;
-      }
-
-      layer.style.maskImage = mask;
-      layer.style.webkitMaskImage = mask;
-    });
-  }
-
-    let sectionBounds = null;
 
   function measure() {
-    if (resizePending || !sectionBounds) {
-      const rect = section?.getBoundingClientRect();
-
-      sectionBounds = rect
-        ? {
-            top: rect.top + scrollY,
-            bottom: rect.bottom + scrollY
-          }
-        : {
-            top: Infinity,
-            bottom: Infinity
-          };
-    }
-
-    top = sectionBounds.top - scrollY;
-    bottom = sectionBounds.bottom - scrollY;
-
     if (resizePending) {
       const w = field.clientWidth;
       const h = field.clientHeight;
-      fade = Math.max(
-        .5,
-        parseFloat(
-          getComputedStyle(document.documentElement)
-            .getPropertyValue("--process-fade")
-        ) || 1
-      );
 
       if (width && height) {
         for (const s of seeds) {
@@ -410,26 +293,10 @@
       height = h;
       size = width <= 600 ? 280 : width >= 2200 ? 500 : width >= 1680 ? 440 : 390;
 
-      const pad = size * .15;
-
-      geometry(
-        flower,
-        size + pad * 2,
-        size,
-        size,
-        pad,
-        pad,
-        `${stem.x * size}px ${stem.y * size}px`
-      );
-
-      flower.x = (width <= 600 ? -60 : -80) - pad;
-      flower.y = height + 1 - stem.y * size - pad;
-
-      flower.el.style.transform =
-        `translate3d(${flower.x}px,${flower.y}px,0)`;
-
-      flower.el.style.opacity =
-        width <= 600 ? ".7" : ".82";
+      geometry(flower, size, size, `${stem.x * size}px ${stem.y * size}px`);
+      flower.x = width <= 600 ? -60 : -80;
+      flower.y = height + 1 - stem.y * size;
+      flower.el.style.opacity = (width <= 600 ? .7 : .82) * PIGMENT;
 
       while (seeds.length > (width < 600 ? 8 : 12)) {
         seeds.pop().el.remove();
@@ -454,7 +321,7 @@
 
     return {
       x:
-        flower.x + size * .15 + stem.x * size +
+        flower.x + stem.x * size +
         px * Math.cos(angle) - py * Math.sin(angle),
       y:
         height + 1 +
@@ -514,9 +381,10 @@
     ) * depth;
 
     const h = w * .54910714;
-    const box = Math.ceil(Math.hypot(w, h) * 2);
 
-    const s = Object.assign(piece(2), {
+    const s = Object.assign(piece(1), {
+      w,
+      h,
       x: warm ? random(.12, .9) * width : source.x,
       y: warm ? random(.12, .85) * height : source.y,
       vx: Math.cos(heading) * speed,
@@ -534,15 +402,7 @@
       recovering: false,
     });
 
-    geometry(
-      s,
-      box,
-      w,
-      h,
-      box / 2 - w * .76,
-      box / 2 - h * .42,
-      "76% 42%"
-    );
+    geometry(s, w, h, "76% 42%");
 
     seeds.push(s);
   }
@@ -620,36 +480,18 @@
   function paint() {
     if (dirty || resizePending) measure();
 
-    const rotation =
+    flower.el.style.transform =
+      `translate3d(${flower.x}px,${flower.y}px,0) ` +
       `rotate(${Math.cos(time * TAU / 9.52) * 2 - 1.3308414}deg)`;
 
-    for (const { image } of flower.layers) {
-      image.style.transform = rotation;
-    }
-
-    tint(flower);
-
     for (const s of seeds) {
-      const x = s.x - s.box / 2;
-      const y = s.y - s.box / 2;
-
-      s.el.style.transform = `translate3d(${x}px,${y}px,0)`;
-
-      s.el.style.opacity = String(
-        Math.max(
-          0,
-          Math.min(1, s.age / .75, (s.life - s.age) / 8)
-        ) * s.alpha
-      );
-
-      const angle =
+      s.el.style.transform =
+        `translate3d(${s.x - s.w * .76}px,${s.y - s.h * .42}px,0) ` +
         `rotate(${s.angle + Math.sin(time * .25 + s.phase) * .16}rad)`;
 
-      for (const { image } of s.layers) {
-        image.style.transform = angle;
-      }
-
-      tint(s, y);
+      s.el.style.opacity =
+        Math.max(0, Math.min(1, s.age / .75, (s.life - s.age) / 8)) *
+        s.alpha * PIGMENT;
     }
   }
 
@@ -719,7 +561,6 @@
     );
 
     previousScroll = scrollY;
-    refresh();
   }, { passive: true });
 
   document.addEventListener("visibilitychange", () => {
@@ -729,13 +570,6 @@
 
   document.addEventListener("emel:motionchange", sync);
   media.addEventListener("change", sync);
-
-  if ("ResizeObserver" in window) {
-        new ResizeObserver(() => {
-      sectionBounds = null;
-      refresh();
-    }).observe(document.querySelector("main"));
-  }
 
   measure();
 
