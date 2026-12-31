@@ -291,14 +291,15 @@
 
       width = w;
       height = h;
-      size = width <= 600 ? 280 : width >= 2200 ? 500 : width >= 1680 ? 440 : 390;
+      // Telefonda yazıların okunmasını engellememesi için küçük ve soluk.
+      size = width <= 600 ? 190 : width >= 2200 ? 500 : width >= 1680 ? 440 : 390;
 
       geometry(flower, size, size, `${stem.x * size}px ${stem.y * size}px`);
-      flower.x = width <= 600 ? -60 : -80;
+      flower.x = width <= 600 ? -44 : -80;
       flower.y = height + 1 - stem.y * size;
-      flower.el.style.opacity = (width <= 600 ? .7 : .82) * PIGMENT;
+      flower.el.style.opacity = (width <= 600 ? .42 : .82) * PIGMENT;
 
-      while (seeds.length > (width < 600 ? 8 : 12)) {
+      while (seeds.length > (width <= 600 ? 5 : 12)) {
         seeds.pop().el.remove();
       }
 
@@ -330,7 +331,7 @@
   }
 
   function release(warm = false) {
-    if (seeds.length >= (width < 600 ? 8 : 12)) return;
+    if (seeds.length >= (width <= 600 ? 5 : 12)) return;
 
     const center = artworkPoint(80, 100);
     let source, heading;
@@ -491,7 +492,7 @@
 
       s.el.style.opacity =
         Math.max(0, Math.min(1, s.age / .75, (s.life - s.age) / 8)) *
-        s.alpha * PIGMENT;
+        s.alpha * PIGMENT * (width <= 600 ? .65 : 1);
     }
   }
 
