@@ -3029,3 +3029,8 @@ main:focus {
 .contact-page .contact-box-title {
   margin-bottom: 20px;
 }
+
+/* Yazı sonundaki kaynak satırı */
+.article-body .article-faq + .article-source {
+  margin-top: 28px;
+}
