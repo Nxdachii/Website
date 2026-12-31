@@ -2139,7 +2139,7 @@ body::before {
   margin: 32px 0;
   padding: clamp(22px, 3vw, 32px);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(225, 235, 228, 0.9), rgba(251, 239, 198, 0.55));
+  background: linear-gradient(135deg, #e4eee6, #dfeaec);
 }
 
 .breath-visual {
@@ -2155,14 +2155,15 @@ body::before {
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff7d9, var(--bloom));
-  box-shadow: 0 10px 30px -10px rgba(227, 184, 67, 0.8);
+  /* Adaçayı ile sis mavisi arası sakin bir ton; dıştaki halka nefesle açılır */
+  background: radial-gradient(circle, #a9c9c4, #86afa9);
+  box-shadow: 0 0 0 12px rgba(134, 175, 169, 0.22);
   transform: scale(1);
   transition: transform 4s ease-in-out;
 }
 
 .breath.is-in .breath-circle {
-  transform: scale(1.9);
+  transform: scale(1.6);
   transition-duration: 4s;
 }
 
@@ -2652,7 +2653,7 @@ body::before {
   padding: clamp(32px, 5vw, 72px);
   border-radius: calc(var(--radius) * 1.6);
   background:
-    radial-gradient(60% 90% at 85% 50%, rgba(251, 240, 208, 0.95), transparent 70%),
+    radial-gradient(60% 90% at 85% 50%, rgba(218, 232, 236, 0.95), transparent 70%),
     var(--tint-sage);
 }
 
@@ -2680,8 +2681,8 @@ body::before {
 .breath-home .breath-visual {
   width: 240px;
   height: 240px;
-  border-color: rgba(30, 59, 51, 0.25);
-  background: rgba(250, 251, 248, 0.5);
+  border-color: rgba(82, 122, 116, 0.35);
+  background: rgba(134, 175, 169, 0.12);
 }
 
 .breath-home .breath-circle {
@@ -2690,7 +2691,7 @@ body::before {
 }
 
 .breath-home.is-in .breath-circle {
-  transform: scale(1.95);
+  transform: scale(1.75);
 }
 
 .breath-home .breath-status {
