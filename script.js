@@ -716,3 +716,21 @@
     }
   });
 })();
+
+/* Ziyaret sayacı: Cloudflare Web Analytics (çerezsiz).
+   Yalnızca yayındaki sitede ve sayfa yüklendikten sonra çalışır. */
+(() => {
+  if (!/(^|\.)emelgonul\.com$/.test(location.hostname)) return;
+
+  const start = () => {
+    const beacon = document.createElement("script");
+    beacon.type = "module";
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.dataset.cfBeacon =
+      '{"token": "d8432d70ccaa491b945a3641f4b165ff"}';
+    document.body.append(beacon);
+  };
+
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
+})();
